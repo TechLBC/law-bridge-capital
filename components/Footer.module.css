@@ -1,0 +1,403 @@
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #101735 0%,
+      #1c2b5c 55%,
+      #2b3f7a 100%
+    );
+
+  color: #ffffff;
+
+  padding:
+    100px
+    32px
+    30px;
+}
+
+/* =========================================
+   SUBTLE BACKGROUND GRID
+========================================= */
+
+.footer::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0.12;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.18) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.18) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    70px 70px;
+}
+
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.container {
+  position: relative;
+
+  z-index: 1;
+
+  width: min(1450px, 100%);
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   TOP
+========================================= */
+
+.top {
+  display: grid;
+
+  grid-template-columns:
+    1.45fr
+    1fr
+    0.9fr
+    1.1fr;
+
+  gap:
+    clamp(40px, 5vw, 90px);
+
+  padding-bottom: 90px;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand {
+  max-width: 370px;
+}
+
+
+.logo {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  margin-left: -8px;
+}
+
+.logoImage {
+  display: block;
+
+  width: 280px;
+
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+.brand p {
+  max-width: 330px;
+
+  margin: 32px 0 0;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.64
+    );
+
+  font-size: 0.92rem;
+
+  line-height: 1.85;
+}
+
+
+/* =========================================
+   COLUMNS
+========================================= */
+
+.column {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 16px;
+}
+
+
+.columnTitle {
+  margin:
+    0
+    0
+    16px;
+
+  color:
+    rgba(
+      158,
+      207,
+      255,
+      0.75
+    );
+
+  font-size: 0.66rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+}
+
+
+.column a {
+  position: relative;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.68
+    );
+
+  font-size: 0.9rem;
+
+  line-height: 1.5;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.column a:hover {
+  color: #ffffff;
+
+  transform:
+    translateX(5px);
+}
+
+
+/* =========================================
+   BOTTOM
+========================================= */
+
+.bottom {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 30px;
+
+  padding-top: 30px;
+
+  border-top:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.13
+    );
+}
+
+
+.bottom p {
+  margin: 0;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.42
+    );
+
+  font-size: 0.75rem;
+}
+
+
+.legal {
+  display: flex;
+
+  align-items: center;
+
+  gap: 28px;
+}
+
+
+.legal a {
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.48
+    );
+
+  font-size: 0.75rem;
+
+  transition:
+    color 0.25s ease;
+}
+
+
+.legal a:hover {
+  color: #ffffff;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .top {
+    grid-template-columns:
+      repeat(2, 1fr);
+
+    gap:
+      60px
+      50px;
+  }
+
+
+  .brand {
+    grid-column:
+      span 2;
+
+    max-width: 500px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .footer {
+    padding:
+      75px
+      24px
+      28px;
+  }
+
+
+  .top {
+    grid-template-columns:
+      repeat(2, 1fr);
+
+    gap:
+      48px
+      28px;
+
+    padding-bottom:
+      65px;
+  }
+
+
+  .brand {
+    grid-column:
+      span 2;
+  }
+
+
+  .bottom {
+    flex-direction:
+      column;
+
+    align-items:
+      flex-start;
+
+    gap: 20px;
+  }
+
+
+  .legal {
+    flex-wrap: wrap;
+
+    gap: 18px;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .logoImage {
+    width: 240px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 450px) {
+
+  .footer {
+    padding-left: 20px;
+
+    padding-right: 20px;
+  }
+
+
+  .top {
+    grid-template-columns:
+      1fr;
+
+    gap: 42px;
+  }
+
+
+  .brand {
+    grid-column:
+      span 1;
+  }
+
+
+  .logo {
+    font-size:
+      2rem;
+  }
+
+
+  .brand p {
+    margin-top:
+      26px;
+  }
+
+}

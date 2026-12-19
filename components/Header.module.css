@@ -1,0 +1,501 @@
+
+/* =========================================================
+   LAW BRIDGE CAPITAL — HEADER
+   Official Brand Colour: #293684
+   Dropdown hover gap fixed
+   ========================================================= */
+
+.siteHeader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: background-color 0.4s ease, border-color 0.4s ease,
+    box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+  will-change: background-color, box-shadow;
+}
+
+/* HEADER BACKGROUNDS */
+
+.headerOverHero {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(41, 54, 132, 0.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.headerSolid {
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid rgba(41, 54, 132, 0.10);
+  box-shadow: 0 7px 25px rgba(20, 30, 75, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* HEADER CONTAINER */
+
+.headerContainer {
+  position: relative;
+  width: min(1340px, calc(100% - 48px));
+  height: 82px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+
+.logoLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 290px;
+  flex-shrink: 0;
+}
+
+.headerLogo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 76px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.logoLink:hover .headerLogo {
+  filter: brightness(1.16) contrast(1.19) saturate(1.23);
+}
+
+/* DESKTOP NAVIGATION */
+
+.desktopNavigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 30px);
+  margin-left: auto;
+  margin-right: 27px;
+}
+
+.navigationLink,
+.dropdownTrigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: #293684 !important;
+  -webkit-text-fill-color: #293684 !important;
+  font-size: 0.88rem;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 1 !important;
+  transition: color 0.3s ease;
+}
+
+.navigationOverHero,
+.navigationSolid {
+  color: #293684 !important;
+  -webkit-text-fill-color: #293684 !important;
+  opacity: 1 !important;
+}
+
+.navigationLink:hover,
+.dropdownTrigger:hover,
+.navigationOverHero:hover,
+.navigationSolid:hover {
+  color: #1d2766 !important;
+  -webkit-text-fill-color: #1d2766 !important;
+}
+
+/* NAVIGATION UNDERLINE */
+
+.navigationLink::after,
+.dropdownTrigger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 1.5px;
+  background: #293684;
+  transition: width 0.3s ease;
+}
+
+.navigationLink:hover::after,
+.dropdownTrigger:hover::after {
+  width: 100%;
+}
+
+/* DROPDOWN WRAPPER */
+
+.dropdownWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* DROPDOWN MENU */
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 22px);
+  left: 50%;
+  min-width: 340px;
+  max-width: 420px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(41, 54, 132, 0.12);
+  border-radius: 3px;
+  box-shadow: 0 18px 45px rgba(15, 25, 75, 0.13);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.25s ease, transform 0.25s ease,
+    visibility 0.25s ease;
+}
+
+/*
+   INVISIBLE HOVER BRIDGE
+   Covers the 22px gap between the trigger and dropdown.
+   This keeps the parent wrapper hovered while moving
+   the cursor into the dropdown.
+*/
+
+.dropdownMenu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 24px;
+  background: transparent;
+}
+
+.dropdownWrapper:hover .dropdownMenu,
+.dropdownWrapper:focus-within .dropdownMenu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+/* DROPDOWN ITEMS */
+
+.dropdownItem {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 12px;
+  color: #293684;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.25s ease, color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.dropdownItem:hover {
+  background: #eef0fa;
+  color: #1d2766;
+  transform: translateX(3px);
+}
+
+.dropdownNumber {
+  color: #7b83a8;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.dropdownName {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dropdownArrow {
+  justify-self: end;
+  color: #293684;
+  font-size: 0.95rem;
+  transition: transform 0.25s ease;
+}
+
+.dropdownItem:hover .dropdownArrow {
+  transform: translate(3px, -3px);
+}
+
+/* HEADER CTA */
+
+.headerCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-width: 178px;
+  padding: 14px 17px;
+  color: #293684 !important;
+  -webkit-text-fill-color: #293684 !important;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(41, 54, 132, 0.45);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease, transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.headerCta:hover {
+  background: #293684;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #293684;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(41, 54, 132, 0.18);
+}
+
+.headerCta span:last-child {
+  font-size: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.headerCta:hover span:last-child {
+  transform: translate(3px, -3px);
+}
+
+/* MOBILE MENU BUTTON */
+
+.menuButton {
+  display: none;
+  position: relative;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.line {
+  position: absolute;
+  left: 7px;
+  width: 28px;
+  height: 1.7px;
+  background: #293684;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.lineOne {
+  top: 15px;
+}
+
+.lineTwo {
+  top: 25px;
+}
+
+.lineOne.open {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.lineTwo.open {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* MOBILE NAVIGATION */
+
+.mobileNavigation {
+  display: none;
+}
+
+/* TABLET */
+
+@media (max-width: 1250px) {
+  .headerContainer {
+    width: calc(100% - 40px);
+  }
+
+  .logoWrapper {
+    width: 205px;
+  }
+
+  .headerLogo {
+    width: 205px !important;
+  }
+
+  .desktopNavigation {
+    gap: 18px;
+    margin-right: 18px;
+  }
+
+  .navigationLink,
+  .dropdownTrigger {
+    font-size: 0.81rem;
+  }
+
+  .headerCta {
+    min-width: 158px;
+    padding: 12px 13px;
+    font-size: 0.7rem;
+  }
+}
+
+/* SMALL DESKTOP / TABLET */
+
+@media (max-width: 1050px) {
+  .headerContainer {
+    width: calc(100% - 32px);
+  }
+
+  .logoWrapper {
+    width: 175px;
+  }
+
+  .headerLogo {
+    width: 175px !important;
+  }
+
+  .desktopNavigation {
+    gap: 13px;
+    margin-right: 13px;
+  }
+
+  .navigationLink,
+  .dropdownTrigger {
+    font-size: 0.73rem;
+  }
+
+  .headerCta {
+    min-width: 142px;
+    padding: 11px 10px;
+    font-size: 0.65rem;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+  .headerContainer {
+    height: 72px;
+  }
+
+  .logoWrapper {
+    width: 160px;
+    height: 60px;
+  }
+
+  .headerLogo {
+    width: 160px !important;
+    height: 60px !important;
+  }
+
+  .desktopNavigation,
+  .headerCta {
+    display: none;
+  }
+
+  .menuButton {
+    display: block;
+  }
+
+  .mobileNavigation {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 24px 25px;
+    background: rgba(255, 255, 255, 0.99);
+    border-bottom: 1px solid rgba(41, 54, 132, 0.12);
+    box-shadow: 0 15px 35px rgba(10, 20, 65, 0.10);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  .mobileNavigationOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .mobileNavigation > a {
+    padding: 15px 5px;
+    color: #293684 !important;
+    -webkit-text-fill-color: #293684 !important;
+    border-bottom: 1px solid rgba(41, 54, 132, 0.10);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    text-decoration: none;
+  }
+
+  .mobileNavigation > a:hover {
+    color: #1d2766 !important;
+    -webkit-text-fill-color: #1d2766 !important;
+  }
+
+  .mobileNavigation > .mobileCta {
+    margin-top: 16px;
+    padding: 14px 16px;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #293684;
+    border: none;
+    text-align: center;
+  }
+
+  .menuButton .line {
+    background: #293684 !important;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 500px) {
+  .headerContainer {
+    width: calc(100% - 30px);
+  }
+
+  .logoWrapper {
+    width: 145px;
+    height: 58px;
+  }
+
+  .headerLogo {
+    width: 145px !important;
+    height: 58px !important;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .siteHeader *,
+  .siteHeader *::before,
+  .siteHeader *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,274 @@
+.contactCTA {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 140px 32px;
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--lbc-blue-dark),
+    var(--lbc-blue)
+  );
+
+  color: #ffffff;
+}
+
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.container {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(1100px, 100%);
+
+  margin: 0 auto;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   LABEL
+========================================= */
+
+.label {
+  margin: 0 0 30px;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 0.72rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.container h2 {
+  margin: 0;
+
+  max-width: 900px;
+
+  font-family:
+    var(--font-cormorant),
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(
+      4rem,
+      7vw,
+      8rem
+    );
+
+  font-weight: 500;
+
+  line-height: 0.9;
+
+  letter-spacing: -0.05em;
+}
+
+
+.container h2 span {
+  color: #d8ecff;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.description {
+  max-width: 600px;
+
+  margin: 35px auto 0;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: 1rem;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.button {
+  margin-top: 45px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 17px 25px;
+
+  background: #ffffff;
+
+  color: #0054a6;
+
+  border: 1px solid #ffffff;
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+.button span {
+  font-size: 1.1rem;
+
+  transition:
+    transform 0.3s ease;
+}
+
+
+.button:hover {
+  background: transparent;
+
+  color: #ffffff;
+
+  transform: translateY(-3px);
+}
+
+
+.button:hover span {
+  transform:
+    translate(
+      4px,
+      -4px
+    );
+}
+
+
+/* =========================================
+   BACKGROUND NUMBER
+========================================= */
+
+.backgroundElement {
+  position: absolute;
+
+  top: 50%;
+
+  left: 50%;
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    );
+
+  font-family:
+    var(--font-cormorant),
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(
+      18rem,
+      35vw,
+      40rem
+    );
+
+  font-weight: 500;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.035
+    );
+
+  line-height: 1;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .contactCTA {
+    padding:
+      110px
+      24px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .contactCTA {
+    padding:
+      90px
+      20px;
+  }
+
+
+  .container h2 {
+    font-size:
+      clamp(
+        3.5rem,
+        15vw,
+        5rem
+      );
+  }
+
+
+  .description {
+    margin-top: 28px;
+
+    font-size: 0.92rem;
+  }
+
+
+  .button {
+    margin-top: 35px;
+
+    padding:
+      16px
+      20px;
+
+    font-size: 0.68rem;
+  }
+
+}

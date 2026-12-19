@@ -1,0 +1,2905 @@
+
+/* =========================================
+   ABOUT PAGE — COMPACT SECTION LAYOUT
+   Original visual identity, colours and
+   animations retained; sizing optimised.
+========================================= */
+
+.aboutPage {
+  background: var(--white);
+}
+
+/* =========================================
+   ABOUT HERO
+========================================= */
+
+
+.aboutHero {
+  min-height: min(660px, 78svh);
+  padding-top: 90px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 23, 53, 0.78) 0%,
+      rgba(16, 23, 53, 0.48) 48%,
+      rgba(16, 23, 53, 0.12) 100%
+    ),
+    url("/images/about-hero.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  isolation: isolate;
+}
+
+.aboutHeroGlow {
+  background: radial-gradient(
+    circle,
+    rgba(40, 54, 132, 0.12) 0%,
+    transparent 70%
+  );
+}
+
+
+
+
+.aboutHeroContainer {
+  position: relative;
+  z-index: 2;
+  width: min(1450px, calc(100% - 80px));
+  margin: 0 auto;
+  padding: 55px 0 48px;
+}
+
+.aboutHeroContent {
+  max-width: 1120px;
+}
+
+.aboutHeroLabel {
+  margin: 0 0 22px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.aboutHeroContent h1 {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(3.6rem, 6.2vw, 7rem);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+
+.aboutHeroContent h1 span {
+  color: rgba(170, 190, 235, 0.9);
+}
+
+.aboutHeroDescription {
+  max-width: 650px;
+  margin: 27px 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.aboutHeroFooter {
+  display: flex;
+  gap: clamp(50px, 10vw, 150px);
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.aboutHeroFooter div {
+  min-width: 190px;
+}
+
+.aboutHeroFooter span {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.aboutHeroFooter p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.aboutScrollIndicator {
+  position: absolute;
+  z-index: 3;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.aboutScrollArrow {
+  color: var(--white);
+  font-size: 0.95rem;
+  animation: aboutScrollBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes aboutScrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+/* =========================================
+   ABOUT INTRODUCTION
+========================================= */
+
+.aboutIntroduction {
+  position: relative;
+  padding: clamp(55px, 7vh, 78px) clamp(24px, 7vw, 120px);
+  background: var(--white);
+}
+
+.aboutIntroductionContainer {
+  width: min(1450px, 100%);
+  margin: 0 auto;
+}
+
+.aboutIntroductionLabel {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: clamp(25px, 4vh, 42px);
+}
+
+.aboutIntroductionLabel span {
+  width: 38px;
+  height: 1px;
+  background: var(--lbc-blue);
+}
+
+.aboutIntroductionLabel p {
+  margin: 0;
+  color: var(--lbc-blue);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.aboutIntroductionContent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.8fr);
+  gap: clamp(45px, 8vw, 120px);
+  align-items: start;
+}
+
+.aboutIntroductionHeading {
+  position: sticky;
+  top: 120px;
+}
+
+.aboutIntroductionHeading h2 {
+  margin: 0;
+  color: var(--text-dark);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(3.5rem, 5.5vw, 6.3rem);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+}
+
+.aboutIntroductionHeading h2 span {
+  color: var(--lbc-blue);
+}
+
+.aboutIntroductionCopy {
+  max-width: 620px;
+}
+
+.aboutIntroductionCopy p {
+  margin: 0 0 15px;
+  color: #405060;
+  font-size: 0.87rem;
+  line-height: 1.65;
+}
+
+.aboutIntroductionLead {
+  color: var(--text-dark) !important;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(1.55rem, 2vw, 2.15rem) !important;
+  font-weight: 500;
+  line-height: 1.05 !important;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px !important;
+}
+
+.aboutPrinciples {
+  margin-top: 30px;
+  border-top: 1px solid var(--border-light);
+}
+
+.aboutPrinciple {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+  transition: transform 0.35s ease;
+}
+
+.aboutPrinciple:hover {
+  transform: translateX(8px);
+}
+
+.aboutPrinciple > span {
+  color: var(--lbc-blue);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding-top: 4px;
+}
+
+.aboutPrinciple h3 {
+  margin: 0 0 5px;
+  color: var(--text-dark);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.aboutPrinciple p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   OUR VISION
+========================================= */
+
+.aboutVision {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(55px, 7vh, 80px) clamp(24px, 7vw, 120px);
+  background: #101735;
+  isolation: isolate;
+}
+
+.aboutVisionBackground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aboutVisionGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100px 100px;
+  animation: visionGridMove 18s linear infinite;
+}
+
+.aboutVisionLight {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: 50%;
+  left: -250px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(72, 99, 165, 0.28) 0%,
+    rgba(43, 63, 122, 0.12) 40%,
+    transparent 70%
+  );
+  filter: blur(55px);
+  animation: visionLightMove 12s ease-in-out infinite alternate;
+}
+
+.aboutVisionContainer {
+  position: relative;
+  z-index: 2;
+  width: min(1450px, 100%);
+  margin: 0 auto;
+}
+
+.aboutVisionLabel {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: clamp(30px, 5vh, 52px);
+}
+
+.aboutVisionLabel span {
+  width: 38px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.aboutVisionLabel p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.aboutVisionContent h2 {
+  margin: 0;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  color: var(--white);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(3.8rem, 6.5vw, 7.2rem);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+}
+
+.aboutVisionContent h2 span {
+  display: block;
+}
+
+.aboutVisionHighlight {
+  color: rgba(170, 190, 235, 0.88);
+}
+
+.aboutVisionFooter {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+  margin-top: clamp(35px, 5vh, 52px);
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.aboutVisionFooter p {
+  max-width: 520px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.aboutVisionNumber {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.aboutVisionNumber span:first-child {
+  color: var(--white);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+}
+
+.aboutVisionNumber span:last-child {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+@keyframes visionGridMove {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(-100px, -100px);
+  }
+}
+
+@keyframes visionLightMove {
+  0% {
+    transform: translate(0, -50%);
+  }
+
+  100% {
+    transform: translate(700px, -40%);
+  }
+}
+
+/* =========================================
+   CORE VALUES — SINGLE VIEWPORT
+========================================= */
+
+.coreValues {
+  min-height: min(100svh, 850px);
+  height: min(100svh, 850px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 55px clamp(24px, 7vw, 120px);
+  background: #f7f8fb;
+}
+
+.coreValuesContainer {
+  width: min(1360px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: clamp(35px, 5vw, 75px);
+}
+
+.coreValuesHeader {
+  margin: 0;
+}
+
+.coreValuesLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.coreValuesLabel span {
+  width: 34px;
+  height: 1px;
+  background: #283684;
+}
+
+.coreValuesLabel p {
+  margin: 0;
+  color: #283684;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.coreValuesHeader h2 {
+  margin: 0;
+  color: #172033;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(3.2rem, 4.4vw, 5.2rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.coreValuesHeader h2 span {
+  color: #283684;
+}
+
+.coreValuesIntro {
+  max-width: 310px;
+  margin: 22px 0 0;
+  color: #647184;
+  font-size: 0.87rem;
+  line-height: 1.7;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+
+.valueCard {
+  position: relative;
+  min-width: 0;
+  min-height: 205px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e6e8ef;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.valueCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(25, 39, 91, 0.09);
+}
+
+.valueCardFeatured {
+  color: #ffffff;
+  background: #283684;
+  border-color: #283684;
+}
+
+.valueCardFeatured:hover {
+  background: #1d2766;
+}
+
+.valueNumber {
+  position: relative;
+  z-index: 2;
+  color: #283684;
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.valueCardFeatured .valueNumber {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.valueIcon {
+  position: absolute;
+  top: 17px;
+  right: 19px;
+  color: #283684;
+  font-size: 1.35rem;
+}
+
+.valueCardFeatured .valueIcon {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.valueCardContent {
+  position: relative;
+  z-index: 2;
+  margin-top: 25px;
+}
+
+.valueCardContent h3 {
+  margin: 0 0 9px;
+  color: #172033;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(1.9rem, 2.4vw, 2.7rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.valueCardFeatured .valueCardContent h3 {
+  color: #ffffff;
+}
+
+.valueCardContent p {
+  max-width: 360px;
+  margin: 0;
+  color: #647184;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.valueCardFeatured .valueCardContent p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.valueWatermark {
+  position: absolute;
+  right: 5px;
+  bottom: -35px;
+  color: rgba(40, 54, 132, 0.045);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 9rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.valueCardFeatured .valueWatermark {
+  color: rgba(255, 255, 255, 0.07);
+}
+
+.valueCardIntegrity {
+  background: #eef0f8;
+  border-color: #e4e7f1;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .coreValues {
+    height: auto;
+    min-height: 0;
+    padding: 55px 32px;
+  }
+
+  .coreValuesContainer {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .coreValuesHeader h2 {
+    font-size: clamp(3.2rem, 7vw, 4.8rem);
+  }
+
+  .valuesGrid {
+    grid-template-rows: auto;
+  }
+
+  .valueCard {
+    min-height: 210px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .coreValues {
+    padding: 50px 24px;
+  }
+
+  .coreValuesContainer {
+    gap: 25px;
+  }
+
+  .coreValuesHeader h2 {
+    font-size: clamp(2.9rem, 12vw, 4.2rem);
+  }
+
+  .coreValuesIntro {
+    margin-top: 15px;
+    font-size: 0.82rem;
+  }
+
+  .valuesGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .valueCard,
+  .valueCardFeatured {
+    min-height: 185px;
+    padding: 21px;
+  }
+
+  .valueCardContent h3 {
+    font-size: 2.2rem;
+  }
+
+  .valueCardContent p {
+    font-size: 0.79rem;
+  }
+
+  .valueWatermark {
+    font-size: 7rem;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP SCREENS
+========================================= */
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .coreValues {
+    height: 100svh;
+    min-height: 620px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .coreValuesContainer {
+    gap: 35px;
+  }
+
+  .coreValuesHeader h2 {
+    font-size: clamp(3rem, 4vw, 4.5rem);
+  }
+
+  .valuesGrid {
+    gap: 10px;
+  }
+
+  .valueCard {
+    min-height: 180px;
+    padding: 17px;
+  }
+
+  .valueCardContent {
+    margin-top: 17px;
+  }
+
+  .valueCardContent h3 {
+    font-size: 2rem;
+  }
+
+  .valueCardContent p {
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valueCard {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   THE OPPORTUNITY
+========================================= */
+
+.opportunitySection {
+  position: relative;
+  min-height: min(100vh, 850px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(45px, 6vh, 65px) clamp(24px, 7vw, 120px);
+  background: var(--white);
+}
+
+.opportunityContainer {
+  width: min(1450px, 100%);
+  margin: 0 auto;
+}
+
+.opportunityHeader {
+  margin-bottom: 24px;
+}
+
+.opportunityLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.opportunityLabel span {
+  width: 38px;
+  height: 1px;
+  background: var(--lbc-blue);
+}
+
+.opportunityLabel p {
+  margin: 0;
+  color: var(--lbc-blue);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.opportunityHeader h2 {
+  margin: 0;
+  color: var(--text-dark);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(3rem, 4.4vw, 5rem);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+}
+
+.opportunityHeader h2 span {
+  color: var(--lbc-blue);
+}
+
+.opportunityExperience {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.75fr);
+  gap: clamp(35px, 6vw, 90px);
+  align-items: stretch;
+}
+
+.opportunityLeft {
+  display: flex;
+  flex-direction: column;
+}
+
+.opportunityList {
+  height: 100%;
+  border-top: 1px solid var(--border-light);
+}
+
+.opportunityItem {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 45px 1fr 35px;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 12px;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.35s ease;
+}
+
+.opportunityItem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lbc-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opportunityItem:hover::before,
+.activeOpportunity::before {
+  transform: scaleX(1);
+}
+
+.opportunityItem > * {
+  position: relative;
+  z-index: 1;
+}
+
+.opportunityNumber {
+  color: var(--lbc-blue);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transition: color 0.3s ease;
+}
+
+.opportunityTitle {
+  color: var(--text-dark);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(1.7rem, 2.5vw, 2.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  transition: color 0.3s ease, transform 0.35s ease;
+}
+
+.opportunityArrow {
+  color: var(--lbc-blue);
+  font-size: 1.1rem;
+  transition: color 0.3s ease, transform 0.35s ease;
+}
+
+.activeOpportunity .opportunityNumber {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.activeOpportunity .opportunityTitle {
+  color: var(--white);
+  transform: translateX(8px);
+}
+
+.activeOpportunity .opportunityArrow {
+  color: var(--white);
+  transform: translate(4px, -4px);
+}
+
+.opportunityPanel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-height: 330px;
+  box-sizing: border-box;
+  padding: clamp(28px, 3vw, 40px);
+  overflow: hidden;
+  background: linear-gradient(135deg, #101735, #2b3f7a);
+}
+
+.opportunityPanel::before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  top: -160px;
+  right: -140px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.opportunityPanelInner {
+  position: relative;
+  z-index: 1;
+  animation: opportunityReveal 0.55s ease;
+}
+
+.opportunityPanelNumber {
+  display: block;
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.opportunityPanel h3 {
+  margin: 0 0 16px;
+  color: var(--white);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.5rem, 3.3vw, 4rem);
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+
+.opportunityPanel p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.opportunityDetail {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+@keyframes opportunityReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   WHAT DRIVES US
+========================================= */
+
+.drivesSection {
+  position: relative;
+  min-height: min(100vh, 850px);
+  display: flex;
+  align-items: center;
+  padding: clamp(45px, 6vh, 65px) clamp(24px, 7vw, 120px);
+  overflow: hidden;
+  background: var(--white);
+}
+
+.drivesContainer {
+  width: min(1450px, 100%);
+  margin: 0 auto;
+}
+
+.drivesHeader {
+  margin-bottom: clamp(22px, 3vh, 30px);
+}
+
+.drivesLabel {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.drivesLabel span {
+  width: 38px;
+  height: 1px;
+  background: var(--lbc-blue);
+}
+
+.drivesLabel p {
+  margin: 0;
+  color: var(--lbc-blue);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.drivesHeader h2 {
+  margin: 0;
+  color: var(--text-dark);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(3.3rem, 5.3vw, 5.8rem);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+}
+
+.drivesHeader h2 span {
+  color: var(--lbc-blue);
+}
+
+.drivesPanels {
+  display: flex;
+  width: 100%;
+  height: clamp(300px, 40vh, 390px);
+  overflow: hidden;
+}
+
+.drivePanel {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 25px clamp(24px, 3.2vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #101735;
+  transition: flex 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drivePanelVision {
+  background: var(--lbc-blue);
+}
+
+.drivesPanels:hover .drivePanel {
+  flex: 0.8;
+}
+
+.drivesPanels .drivePanel:hover {
+  flex: 1.6;
+}
+
+.drivePanelNumber {
+  position: relative;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.drivePanelContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.drivePanelTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.drivePanelArrow {
+  font-size: 1.15rem;
+  color: var(--white);
+  transition: transform 0.45s ease;
+}
+
+.drivePanel:hover .drivePanelArrow {
+  transform: translate(6px, -6px);
+}
+
+.drivePanel h3 {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+}
+
+.drivePanel h3 span {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.drivePanelDescription {
+  max-width: 460px;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    max-height 0.6s ease,
+    margin 0.5s ease,
+    opacity 0.45s ease,
+    transform 0.55s ease;
+}
+
+.drivePanelDescription p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.drivePanel:hover .drivePanelDescription {
+  max-height: 150px;
+  margin-top: 18px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.drivePanelBackground {
+  position: absolute;
+  right: -0.08em;
+  bottom: -0.22em;
+  z-index: 1;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(14rem, 24vw, 28rem);
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drivePanel:hover .drivePanelBackground {
+  transform: scale(1.08) translate(-2%, -2%);
+}
+
+/* =========================================
+   MESSAGE FROM FOUNDER
+========================================= */
+
+.founderSection {
+  position: relative;
+  overflow: visible;
+  padding: clamp(50px, 6vh, 75px) clamp(24px, 7vw, 120px);
+  background: var(--white);
+}
+
+.founderContainer {
+  width: min(1450px, 100%);
+  margin: 0 auto;
+}
+
+.founderLabel {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: clamp(25px, 3.5vh, 38px);
+}
+
+.founderLabel span {
+  width: 38px;
+  height: 1px;
+  background: var(--lbc-blue);
+}
+
+.founderLabel p {
+  margin: 0;
+  color: var(--lbc-blue);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.founderContent {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(35px, 6vw, 85px);
+  align-items: start;
+}
+
+.founderImageColumn {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  height: fit-content;
+}
+
+.founderImageFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.9;
+  overflow: hidden;
+  background: #dfe3e8;
+}
+
+.founderImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.founderImageFrame:hover .founderImage {
+  transform: scale(1.04);
+}
+
+.founderImageFrame::after {
+  content: "";
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  border: 1px solid rgba(20, 40, 85, 0.18);
+  pointer-events: none;
+}
+
+.founderIdentity {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-light);
+}
+
+.founderIdentity span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--lbc-blue);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.founderIdentity h3 {
+  margin: 0;
+  color: var(--text-dark);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.founderMessage {
+  position: relative;
+  padding-top: 5px;
+}
+
+.founderMessage blockquote {
+  margin: 0;
+  color: var(--text-dark);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.5rem, 4vw, 4.6rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.founderMessage blockquote span {
+  display: block;
+  color: var(--lbc-blue);
+}
+
+.founderMessageLine {
+  width: 100%;
+  height: 1px;
+  margin: 25px 0;
+  background: var(--border-light);
+  transform-origin: left;
+  animation: founderLineReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.founderCopy {
+  max-width: 720px;
+}
+
+.founderCopy p {
+  margin: 0 0 13px;
+  color: #405060;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.founderPrinciple {
+  margin-top: 18px !important;
+  margin-bottom: 12px !important;
+  color: var(--text-dark) !important;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.35rem !important;
+  line-height: 1.15 !important;
+}
+
+.founderClosingStatement {
+  padding: 18px 0 0;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-dark);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2rem, 3vw, 3.4rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.founderClosingStatement span {
+  color: var(--lbc-blue);
+}
+
+@keyframes founderLineReveal {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.finalCta {
+  position: relative;
+  min-height: min(100vh, 850px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(55px, 7vh, 80px) clamp(24px, 7vw, 120px);
+  background: #101735;
+  isolation: isolate;
+}
+
+.finalCtaBackground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.finalCtaGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100px 100px;
+  animation: finalCtaGridMove 20s linear infinite;
+}
+
+.finalCtaGlow {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  top: 50%;
+  right: -250px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(85, 115, 200, 0.3) 0%,
+    rgba(43, 63, 122, 0.15) 45%,
+    transparent 70%
+  );
+  filter: blur(60px);
+  animation: finalCtaGlowMove 12s ease-in-out infinite alternate;
+}
+
+.finalCtaContainer {
+  position: relative;
+  z-index: 2;
+  width: min(1450px, 100%);
+  margin: 0 auto;
+}
+
+.finalCtaLabel {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: clamp(30px, 5vh, 50px);
+}
+
+.finalCtaLabel span {
+  width: 38px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.finalCtaLabel p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.finalCtaContent h2 {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(4rem, 6.5vw, 7.5rem);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.065em;
+}
+
+.finalCtaContent h2 span {
+  color: rgba(170, 190, 235, 0.9);
+}
+
+.finalCtaBottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 45px;
+  margin-top: clamp(35px, 5vh, 55px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.finalCtaBottom p {
+  max-width: 520px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.finalCtaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  min-width: 245px;
+  padding: 17px 20px;
+  color: var(--white);
+  background: var(--lbc-blue);
+  text-decoration: none;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transition: background 0.35s ease, transform 0.35s ease;
+}
+
+.finalCtaButton:hover {
+  background: #3a5298;
+  transform: translateY(-5px);
+}
+
+.finalCtaArrow {
+  font-size: 1.15rem;
+  transition: transform 0.35s ease;
+}
+
+.finalCtaButton:hover .finalCtaArrow {
+  transform: translate(5px, -5px);
+}
+
+@keyframes finalCtaGridMove {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(-100px, -100px);
+  }
+}
+
+@keyframes finalCtaGlowMove {
+  from {
+    transform: translate(0, -50%);
+  }
+
+  to {
+    transform: translate(-250px, -35%);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .aboutHero {
+    min-height: 100vh;
+  }
+
+  .aboutHeroContainer {
+    width: calc(100% - 64px);
+    padding: 55px 0 75px;
+  }
+
+  .aboutHeroContent h1 {
+    font-size: clamp(3.5rem, 9vw, 5.8rem);
+  }
+
+  .aboutHeroFooter {
+    margin-top: 38px;
+    gap: 45px;
+  }
+
+  .aboutIntroduction {
+    padding: 65px 32px;
+  }
+
+  .aboutIntroductionContent {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .aboutIntroductionHeading {
+    position: static;
+  }
+
+  .aboutIntroductionHeading h2 {
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+  }
+
+  .aboutIntroductionCopy {
+    max-width: 700px;
+  }
+
+  .aboutVision {
+    padding: 65px 32px;
+  }
+
+  .aboutVisionContent h2 {
+    font-size: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .coreValues {
+    min-height: auto;
+    padding: 65px 32px;
+  }
+
+  .opportunitySection {
+    min-height: auto;
+    padding: 65px 32px;
+  }
+
+  .opportunityExperience {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .opportunityPanel {
+    min-height: 260px;
+  }
+
+  .drivesSection {
+    min-height: auto;
+    padding: 65px 32px;
+  }
+
+  .drivesPanels {
+    height: 340px;
+  }
+
+  .drivePanel {
+    padding: 25px 22px;
+  }
+
+  .founderSection {
+    padding: 65px 32px;
+  }
+
+  .founderContent {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .founderImageColumn {
+    position: relative;
+    top: auto;
+    max-width: 430px;
+  }
+
+  .founderImageFrame {
+    aspect-ratio: 1.05;
+  }
+
+  .founderMessage blockquote {
+    max-width: 850px;
+  }
+
+  .finalCta {
+    min-height: auto;
+    padding: 75px 32px;
+  }
+
+  .finalCtaBottom {
+    margin-top: 45px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .aboutHero {
+    min-height: 100svh;
+    padding-top: 72px;
+  }
+
+  .aboutHeroGrid {
+    background-size: 65px 65px;
+  }
+
+  .aboutHeroContainer {
+    width: calc(100% - 48px);
+    padding: 55px 0 95px;
+  }
+
+  .aboutHeroLabel {
+    margin-bottom: 20px;
+    font-size: 0.6rem;
+  }
+
+  .aboutHeroContent h1 {
+    font-size: clamp(3.3rem, 15vw, 5rem);
+    line-height: 0.88;
+  }
+
+  .aboutHeroDescription {
+    margin-top: 24px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .aboutHeroFooter {
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 32px;
+    padding-top: 17px;
+  }
+
+  .aboutHeroFooter div {
+    min-width: 0;
+  }
+
+  .aboutHeroFooter span {
+    margin-bottom: 5px;
+  }
+
+  .aboutHeroFooter p {
+    font-size: 0.82rem;
+  }
+
+  .aboutScrollIndicator {
+    bottom: 15px;
+  }
+
+  .aboutIntroduction {
+    padding: 55px 24px;
+  }
+
+  .aboutIntroductionLabel {
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  .aboutIntroductionLabel span {
+    width: 30px;
+  }
+
+  .aboutIntroductionLabel p {
+    font-size: 0.58rem;
+  }
+
+  .aboutIntroductionContent {
+    gap: 25px;
+  }
+
+  .aboutIntroductionHeading h2 {
+    font-size: clamp(3.2rem, 15vw, 4.8rem);
+  }
+
+  .aboutIntroductionLead {
+    font-size: 1.65rem !important;
+  }
+
+  .aboutIntroductionCopy p {
+    font-size: 0.85rem;
+    line-height: 1.65;
+  }
+
+  .aboutPrinciples {
+    margin-top: 25px;
+  }
+
+  .aboutPrinciple {
+    grid-template-columns: 35px 1fr;
+    gap: 12px;
+    padding: 13px 0;
+  }
+
+  .aboutPrinciple h3 {
+    font-size: 1.25rem;
+  }
+
+  .aboutPrinciple p {
+    font-size: 0.75rem;
+  }
+
+  .aboutVision {
+    padding: 60px 24px;
+  }
+
+  .aboutVisionGrid {
+    background-size: 60px 60px;
+  }
+
+  .aboutVisionLabel {
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .aboutVisionLabel span {
+    width: 30px;
+  }
+
+  .aboutVisionLabel p {
+    font-size: 0.58rem;
+  }
+
+  .aboutVisionContent h2 {
+    font-size: clamp(3rem, 13vw, 4.7rem);
+    line-height: 0.88;
+  }
+
+  .aboutVisionFooter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    margin-top: 32px;
+  }
+
+  .aboutVisionFooter p {
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+
+  .aboutVisionNumber {
+    align-items: flex-start;
+  }
+
+  .coreValues {
+    min-height: auto;
+    padding: 55px 24px;
+  }
+
+  .coreValuesHeader {
+    margin-bottom: 25px;
+  }
+
+  .coreValuesLabel {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .coreValuesLabel span {
+    width: 30px;
+  }
+
+  .coreValuesLabel p {
+    font-size: 0.58rem;
+  }
+
+  .coreValuesHeader h2 {
+    font-size: clamp(3rem, 13vw, 4.7rem);
+  }
+
+  .valueItem {
+    padding: 14px 10px;
+  }
+
+  .valueTop {
+    grid-template-columns: 35px 1fr 30px;
+    gap: 10px;
+  }
+
+  .valueNumber {
+    font-size: 0.56rem;
+  }
+
+  .valueTop h3 {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+
+  .valueArrow {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+  }
+
+  .valueContent {
+    display: block;
+    max-width: calc(100% - 45px);
+    margin-left: 45px;
+  }
+
+  .valueContent p {
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .valueItem:hover .valueContent {
+    max-height: 180px;
+    margin-top: 12px;
+  }
+
+  .opportunitySection {
+    padding: 55px 24px;
+  }
+
+  .opportunityHeader {
+    margin-bottom: 28px;
+  }
+
+  .opportunityLabel {
+    gap: 10px;
+  }
+
+  .opportunityLabel span {
+    width: 30px;
+  }
+
+  .opportunityLabel p {
+    font-size: 0.58rem;
+  }
+
+  .opportunityHeader h2 {
+    font-size: clamp(3rem, 13vw, 4.7rem);
+  }
+
+  .opportunityExperience {
+    gap: 25px;
+  }
+
+  .opportunityItem {
+    grid-template-columns: 35px 1fr 25px;
+    gap: 10px;
+    padding: 13px 6px;
+  }
+
+  .opportunityTitle {
+    font-size: clamp(1.6rem, 7vw, 2.5rem);
+  }
+
+  .opportunityPanel {
+    min-height: 0;
+    padding: 28px 23px;
+  }
+
+  .opportunityPanelNumber {
+    margin-bottom: 16px;
+  }
+
+  .opportunityPanel h3 {
+    font-size: clamp(2.3rem, 11vw, 3.5rem);
+  }
+
+  .opportunityPanel p {
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .opportunityDetail {
+    margin-top: 17px;
+    padding-top: 13px;
+    font-size: 0.7rem;
+  }
+
+  .drivesSection {
+    padding: 55px 24px;
+  }
+
+  .drivesHeader {
+    margin-bottom: 25px;
+  }
+
+  .drivesLabel {
+    gap: 10px;
+  }
+
+  .drivesLabel span {
+    width: 30px;
+  }
+
+  .drivesLabel p {
+    font-size: 0.58rem;
+  }
+
+  .drivesHeader h2 {
+    font-size: clamp(3rem, 13vw, 4.7rem);
+  }
+
+  .drivesPanels {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .drivePanel {
+    min-height: 265px;
+    flex: none;
+    padding: 22px;
+  }
+
+  .drivesPanels:hover .drivePanel,
+  .drivesPanels .drivePanel:hover {
+    flex: none;
+  }
+
+  .drivePanelTop {
+    margin-bottom: 14px;
+  }
+
+  .drivePanel h3 {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+  }
+
+  .drivePanelDescription {
+    max-height: 180px;
+    margin-top: 17px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .drivePanelDescription p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .drivePanelBackground {
+    font-size: 16rem;
+  }
+
+  .founderSection {
+    padding: 55px 24px;
+  }
+
+  .founderLabel {
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  .founderLabel span {
+    width: 30px;
+  }
+
+  .founderLabel p {
+    font-size: 0.58rem;
+  }
+
+  .founderContent {
+    gap: 30px;
+  }
+
+  .founderImageColumn {
+    max-width: 100%;
+  }
+
+  .founderImageFrame {
+    aspect-ratio: 1.05;
+  }
+
+  .founderImageFrame::after {
+    inset: 8px -8px -8px 8px;
+  }
+
+  .founderIdentity {
+    margin-top: 20px;
+  }
+
+  .founderIdentity h3 {
+    font-size: 1.8rem;
+  }
+
+  .founderMessage blockquote {
+    font-size: clamp(2.5rem, 11vw, 3.7rem);
+    line-height: 0.92;
+  }
+
+  .founderMessageLine {
+    margin: 25px 0;
+  }
+
+  .founderCopy p {
+    font-size: 0.82rem;
+    line-height: 1.65;
+  }
+
+  .founderPrinciple {
+    font-size: 1.25rem !important;
+  }
+
+  .founderClosingStatement {
+    padding-top: 18px;
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .finalCta {
+    min-height: auto;
+    padding: 60px 24px;
+  }
+
+  .finalCtaGrid {
+    background-size: 60px 60px;
+  }
+
+  .finalCtaLabel {
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .finalCtaLabel span {
+    width: 30px;
+  }
+
+  .finalCtaLabel p {
+    font-size: 0.58rem;
+  }
+
+  .finalCtaContent h2 {
+    font-size: clamp(3.3rem, 14vw, 5rem);
+    line-height: 0.88;
+  }
+
+  .finalCtaBottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    margin-top: 32px;
+  }
+
+  .finalCtaBottom p {
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+
+  .finalCtaButton {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 18px;
+    gap: 20px;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP VIEWPORTS
+   Further reduces vertical spacing while
+   retaining the same layout and effects.
+========================================= */
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .aboutHero {
+    min-height: 100vh;
+  }
+
+  .aboutHeroContainer {
+    padding-top: 35px;
+    padding-bottom: 35px;
+  }
+
+  .aboutHeroContent h1 {
+    font-size: clamp(3.5rem, 5.5vw, 5.8rem);
+  }
+
+  .aboutHeroDescription {
+    margin-top: 20px;
+  }
+
+  .aboutHeroFooter {
+    margin-top: 30px;
+  }
+
+  .aboutIntroduction,
+  .aboutVision,
+  .coreValues,
+  .opportunitySection,
+  .drivesSection,
+  .founderSection,
+  .finalCta {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+
+  .aboutIntroductionLabel,
+  .aboutVisionLabel {
+    margin-bottom: 22px;
+  }
+
+  .aboutPrinciples {
+    margin-top: 18px;
+  }
+
+  .aboutPrinciple {
+    padding: 10px 0;
+  }
+
+  .coreValuesHeader,
+  .drivesHeader {
+    margin-bottom: 20px;
+  }
+
+  .valueItem {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+
+  .opportunityHeader {
+    margin-bottom: 18px;
+  }
+
+  .opportunityItem {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+
+  .opportunityPanel {
+    min-height: 280px;
+  }
+
+  .drivesPanels {
+    height: 300px;
+  }
+
+  .drivePanel {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .founderLabel {
+    margin-bottom: 20px;
+  }
+
+  .founderMessageLine {
+    margin: 18px 0;
+  }
+
+  .founderCopy p {
+    margin-bottom: 9px;
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  .founderPrinciple {
+    margin-top: 12px !important;
+  }
+
+  .founderClosingStatement {
+    padding-top: 12px;
+  }
+
+  .finalCtaLabel {
+    margin-bottom: 28px;
+  }
+
+  .finalCtaBottom {
+    margin-top: 30px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   Preserves animations by default.
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .aboutScrollArrow,
+  .aboutVisionGrid,
+  .aboutVisionLight,
+  .opportunityPanelInner,
+  .founderMessageLine,
+  .finalCtaGrid,
+  .finalCtaGlow {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+
+
+/* =========================================
+   LAW BRIDGE CAPITAL — ABOUT PAGE UPDATE
+   Official Branding: #283684
+   Light Hero | Compact Sections | Readable UI
+========================================= */
+
+/* BRAND COLOURS */
+
+.aboutPage {
+  --lbc-blue: #283684;
+  --lbc-blue-dark: #1d2766;
+  --lbc-blue-light: #f0f1f8;
+
+  --text-dark: #172033;
+  --text-muted: #647184;
+  --border-light: #e4e7ef;
+  --off-white: #f7f8fb;
+
+  background: #ffffff;
+  color: var(--text-dark);
+}
+
+/* =========================================
+   HERO — LIGHT CORPORATE DESIGN
+========================================= */
+
+.aboutHero {
+  min-height: min(660px, 78svh);
+  padding-top: 90px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0.89) 43%,
+      rgba(255, 255, 255, 0.36) 100%
+    ),
+    url("/images/about-hero.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.aboutHeroGlow {
+  background: radial-gradient(
+    circle,
+    rgba(40, 54, 132, 0.10) 0%,
+    rgba(40, 54, 132, 0.03) 45%,
+    transparent 70%
+  );
+}
+
+.aboutHeroContainer {
+  padding: 35px 0 45px;
+}
+
+.aboutHeroContent {
+  max-width: 1050px;
+}
+
+.aboutHeroLabel {
+  color: #283684;
+  font-size: 0.7rem;
+  margin-bottom: 22px;
+}
+
+.aboutHeroContent h1 {
+  color: #172033;
+  font-size: clamp(3.2rem, 5.3vw, 5.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.aboutHeroContent h1 span {
+  color: #283684;
+}
+
+.aboutHeroDescription {
+  max-width: 620px;
+  color: #4c5669;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  margin-top: 24px;
+}
+
+.aboutHeroFooter {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-color: rgba(40, 54, 132, 0.18);
+  gap: clamp(40px, 8vw, 110px);
+}
+
+.aboutHeroFooter span {
+  color: #283684;
+}
+
+.aboutHeroFooter p {
+  color: #344256;
+  font-size: 0.85rem;
+}
+
+.aboutScrollIndicator {
+  color: #526078;
+}
+
+.aboutScrollArrow {
+  color: #283684;
+}
+
+/* =========================================
+   SECTION LAYOUT
+========================================= */
+
+.aboutIntroduction,
+.aboutVision,
+.coreValues,
+.opportunitySection,
+.drivesSection,
+.founderSection,
+.finalCta {
+  padding-top: clamp(42px, 5.5vh, 58px);
+  padding-bottom: clamp(42px, 5.5vh, 58px);
+}
+
+.aboutIntroduction,
+.aboutVision,
+.coreValues,
+.opportunitySection,
+.drivesSection,
+.founderSection {
+  min-height: min(760px, 86svh);
+}
+
+.aboutIntroduction,
+.coreValues,
+.opportunitySection,
+.drivesSection,
+.founderSection {
+  display: flex;
+  align-items: center;
+}
+
+.aboutIntroductionContainer,
+.coreValuesContainer,
+.opportunityContainer,
+.drivesContainer,
+.founderContainer {
+  width: min(1360px, 100%);
+}
+
+/* =========================================
+   SECTION LABELS
+========================================= */
+
+.aboutIntroductionLabel,
+.aboutVisionLabel,
+.coreValuesLabel,
+.opportunityLabel,
+.drivesLabel,
+.founderLabel {
+  margin-bottom: 22px;
+}
+
+.aboutIntroductionLabel p,
+.coreValuesLabel p,
+.opportunityLabel p,
+.drivesLabel p,
+.founderLabel p {
+  color: #283684;
+  font-size: 0.66rem;
+  letter-spacing: 0.17em;
+}
+
+.aboutIntroductionLabel span,
+.coreValuesLabel span,
+.opportunityLabel span,
+.drivesLabel span,
+.founderLabel span {
+  background: #283684;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.aboutIntroduction {
+  background: #ffffff;
+}
+
+.aboutIntroductionContent {
+  gap: clamp(35px, 6vw, 90px);
+}
+
+.aboutIntroductionHeading h2 {
+  color: #172033;
+  font-size: clamp(3.5rem, 5.2vw, 5.6rem);
+  line-height: 0.95;
+}
+
+.aboutIntroductionHeading h2 span {
+  color: #283684;
+}
+
+.aboutIntroductionLead {
+  color: #172033 !important;
+  font-size: clamp(1.45rem, 1.9vw, 1.9rem) !important;
+  line-height: 1.2 !important;
+}
+
+.aboutIntroductionCopy p {
+  color: #526174;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.aboutPrinciples {
+  margin-top: 22px;
+}
+
+.aboutPrinciple {
+  padding: 12px 0;
+}
+
+.aboutPrinciple > span {
+  color: #283684;
+}
+
+.aboutPrinciple h3 {
+  color: #172033;
+  font-size: 1.3rem;
+}
+
+/* =========================================
+   VISION
+========================================= */
+
+.aboutVision {
+  background: #101735;
+}
+
+.aboutVisionContent h2 {
+  font-size: clamp(3.5rem, 6vw, 6.4rem);
+  line-height: 0.95;
+}
+
+.aboutVisionHighlight {
+  color: #ffffff;
+}
+
+.aboutVisionFooter {
+  margin-top: 34px;
+}
+
+.aboutVisionFooter p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   CORE VALUES
+========================================= */
+
+.coreValues {
+  background: #f7f8fb;
+}
+
+.coreValuesHeader {
+  margin-bottom: 24px;
+}
+
+.coreValuesHeader h2 {
+  font-size: clamp(3.2rem, 5vw, 5.3rem);
+  line-height: 0.95;
+}
+
+.coreValuesHeader h2 span {
+  color: #283684;
+}
+
+.valueItem {
+  padding: 13px 20px;
+}
+
+.valueTop h3 {
+  font-size: clamp(1.9rem, 2.7vw, 3rem);
+}
+
+.valueNumber,
+.valueArrow {
+  color: #283684;
+}
+
+.valueItem::before {
+  background: #283684;
+}
+
+.valueContent p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   OPPORTUNITY
+========================================= */
+
+.opportunitySection {
+  background: #ffffff;
+}
+
+.opportunityHeader h2 {
+  font-size: clamp(3rem, 4.5vw, 4.7rem);
+  line-height: 0.95;
+}
+
+.opportunityHeader h2 span {
+  color: #283684;
+}
+
+.opportunityExperience {
+  gap: clamp(35px, 5vw, 75px);
+}
+
+.opportunityItem {
+  padding: 13px 12px;
+}
+
+.opportunityItem::before {
+  background: #283684;
+}
+
+.opportunityPanel {
+  background: #1d2766;
+  min-height: 300px;
+}
+
+.opportunityTitle {
+  font-size: clamp(1.8rem, 2.3vw, 2.6rem);
+}
+
+.opportunityPanel h3 {
+  font-size: clamp(2.4rem, 3vw, 3.6rem);
+}
+
+/* =========================================
+   WHAT DRIVES US
+========================================= */
+
+.drivesSection {
+  background: #f7f8fb;
+}
+
+.drivesHeader h2 {
+  font-size: clamp(3.2rem, 5vw, 5.3rem);
+}
+
+.drivesHeader h2 span {
+  color: #283684;
+}
+
+.drivesPanels {
+  height: clamp(270px, 37vh, 340px);
+}
+
+.drivePanel {
+  background: #1d2766;
+}
+
+.drivePanelVision {
+  background: #283684;
+}
+
+.drivePanel h3 {
+  font-size: clamp(2.5rem, 3.5vw, 4rem);
+}
+
+.drivePanelDescription p {
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+/* =========================================
+   FOUNDER
+========================================= */
+
+.founderSection {
+  background: #ffffff;
+}
+
+.founderContent {
+  gap: clamp(35px, 5vw, 70px);
+  grid-template-columns: minmax(250px, 0.65fr) minmax(0, 1.35fr);
+}
+
+.founderImageFrame {
+  background: #f0f1f8;
+}
+
+.founderImageFrame::after {
+  border-color: rgba(40, 54, 132, 0.3);
+}
+
+.founderIdentity span {
+  color: #283684;
+}
+
+.founderMessage blockquote {
+  font-size: clamp(2.4rem, 3.5vw, 4rem);
+  line-height: 1.02;
+}
+
+.founderMessage blockquote span {
+  color: #283684;
+}
+
+.founderCopy p {
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: #526174;
+}
+
+.founderClosingStatement span {
+  color: #283684;
+}
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.finalCta {
+  min-height: min(650px, 78svh);
+  background: #101735;
+}
+
+.finalCtaContent h2 {
+  font-size: clamp(3.7rem, 6vw, 6.5rem);
+  line-height: 0.95;
+}
+
+.finalCtaContent h2 span {
+  color: #ffffff;
+}
+
+.finalCtaBottom p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.finalCtaButton {
+  background: #283684;
+}
+
+.finalCtaButton:hover {
+  background: #1d2766;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .aboutHero {
+    min-height: 78svh;
+  }
+
+  .aboutHeroContent h1 {
+    font-size: clamp(3.2rem, 8vw, 5rem);
+  }
+
+  .aboutIntroduction,
+  .aboutVision,
+  .coreValues,
+  .opportunitySection,
+  .drivesSection,
+  .founderSection {
+    min-height: auto;
+    padding: 55px 32px;
+  }
+
+  .aboutIntroductionContent {
+    gap: 25px;
+  }
+
+  .aboutVisionContent h2 {
+    font-size: clamp(3.4rem, 8vw, 5.5rem);
+  }
+
+  .founderContent {
+    grid-template-columns: 1fr;
+  }
+
+  .founderImageColumn {
+    max-width: 380px;
+  }
+
+  .drivesPanels {
+    height: 320px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .aboutHero {
+    min-height: 100svh;
+    padding-top: 72px;
+    background-position: 62% center;
+
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.95),
+        rgba(255, 255, 255, 0.78)
+      ),
+      url("/images/about-hero.png");
+  }
+
+  .aboutHeroContainer {
+    padding: 45px 0 85px;
+  }
+
+  .aboutHeroContent h1 {
+    font-size: clamp(2.8rem, 12vw, 4.3rem);
+    line-height: 1.02;
+  }
+
+  .aboutHeroDescription {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .aboutHeroFooter {
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .aboutIntroduction,
+  .aboutVision,
+  .coreValues,
+  .opportunitySection,
+  .drivesSection,
+  .founderSection,
+  .finalCta {
+    min-height: auto;
+    padding: 48px 24px;
+  }
+
+  .aboutIntroductionHeading h2,
+  .coreValuesHeader h2,
+  .drivesHeader h2 {
+    font-size: clamp(3rem, 12vw, 4.3rem);
+  }
+
+  .aboutVisionContent h2 {
+    font-size: clamp(2.8rem, 11.5vw, 4.2rem);
+    line-height: 1;
+  }
+
+  .aboutIntroductionLead {
+    font-size: 1.5rem !important;
+  }
+
+  .aboutIntroductionCopy p,
+  .founderCopy p {
+    font-size: 0.85rem;
+  }
+
+  .valueTop h3 {
+    font-size: clamp(1.7rem, 7vw, 2.5rem);
+  }
+
+  .opportunityHeader h2 {
+    font-size: clamp(2.8rem, 11.5vw, 4.2rem);
+  }
+
+  .opportunityPanel {
+    min-height: 260px;
+  }
+
+  .drivesPanels {
+    height: auto;
+  }
+
+  .drivePanel {
+    min-height: 250px;
+  }
+
+  .founderMessage blockquote {
+    font-size: clamp(2.3rem, 10vw, 3.4rem);
+  }
+
+  .finalCtaContent h2 {
+    font-size: clamp(3.2rem, 12vw, 4.6rem);
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP VIEWPORTS
+========================================= */
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .aboutHero {
+    min-height: 86svh;
+  }
+
+  .aboutIntroduction,
+  .aboutVision,
+  .coreValues,
+  .opportunitySection,
+  .drivesSection,
+  .founderSection,
+  .finalCta {
+    padding-top: 34px;
+    padding-bottom: 34px;
+  }
+
+  .aboutIntroduction,
+  .aboutVision,
+  .coreValues,
+  .opportunitySection,
+  .drivesSection,
+  .founderSection {
+    min-height: 86svh;
+  }
+
+  .aboutHeroContent h1 {
+    font-size: clamp(3.2rem, 5vw, 5rem);
+  }
+
+  .aboutPrinciple {
+    padding: 9px 0;
+  }
+
+  .valueItem {
+    padding: 10px 18px;
+  }
+
+  .drivesPanels {
+    height: 270px;
+  }
+
+  .founderCopy p {
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+}
+
+
+/* =========================================
+   LIGHT SKY-BLUE THEME — ABOUT PAGE
+   Mission & Vision panels intentionally excluded
+========================================= */
+
+/* Our Vision section */
+.aboutVision {
+  background: #dceafa;
+}
+
+.aboutVision h2,
+.aboutVision p {
+  color: #172033;
+}
+
+.aboutVisionHighlight {
+  color: #283684;
+}
+
+/* The Opportunity panel */
+.opportunityPanel {
+  background: #dceafa;
+  border: 1px solid rgba(40, 54, 132, 0.12);
+}
+
+.opportunityPanel h3 {
+  color: #172033;
+}
+
+.opportunityPanel p,
+.opportunityDetail {
+  color: #40516a;
+}
+
+.opportunityPanelNumber {
+  color: #283684;
+}
+
+.opportunityPanel::before {
+  border-color: rgba(40, 54, 132, 0.14);
+}
+
+/* Final CTA section */
+.finalCta {
+  background: #c6ddf5;
+}
+
+.finalCta h2,
+.finalCta p {
+  color: #172033;
+}
+
+.finalCtaContent h2 span {
+  color: #283684;
+}
+
+.finalCta .ctaButton {
+  background: #283684;
+  color: #ffffff;
+}
+
+.finalCta .ctaButton:hover {
+  background: #1d2766;
+}

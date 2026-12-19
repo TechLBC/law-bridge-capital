@@ -1,0 +1,1562 @@
+/* =========================================
+   SERVICES PAGE — LAW BRIDGE CAPITAL
+   Brand: #293684 / #1D2766
+========================================= */
+
+.servicesPage {
+  --brand: #293684;
+  --brand-dark: #1d2766;
+  --brand-light: #4656a8;
+  --brand-soft: #eef0fb;
+  --brand-pale: #f5f6fc;
+
+  --ink: #171b2d;
+  --muted: #636b80;
+  --muted-light: #8a91a3;
+
+  --line: #e6e8f0;
+  --line-strong: #d7dbea;
+
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.servicesPage * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+  position: relative;
+  min-height: min(690px, calc(100svh - 88px));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 100px max(7.5vw, calc((100vw - 1280px) / 2));
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image: url("/images/services-hero-bg.png");
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  opacity: 0.58;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.94) 38%,
+      rgba(255, 255, 255, 0.58) 66%,
+      rgba(255, 255, 255, 0.16) 100%
+    );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 790px;
+  padding: 20px 0 42px;
+}
+
+.heroEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 28px;
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.eyebrowLine {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: var(--brand);
+}
+
+.heroTitle {
+  max-width: 850px;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(3.6rem, 6.1vw, 6.1rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.heroTitle span {
+  color: var(--brand);
+}
+
+.heroDescription {
+  max-width: 590px;
+  margin: 30px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+.heroButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  min-height: 52px;
+  margin-top: 34px;
+  padding: 0 21px;
+  border: 1px solid var(--brand);
+  border-radius: 3px;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.heroButton:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-dark);
+  background: var(--brand-dark);
+  box-shadow: 0 9px 24px rgba(41, 54, 132, 0.18);
+}
+
+.buttonArrow {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.heroFooter {
+  position: absolute;
+  right: max(7.5vw, calc((100vw - 1280px) / 2));
+  bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--brand);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.heroFooterLine {
+  display: block;
+  width: 54px;
+  height: 1px;
+  background: rgba(41, 54, 132, 0.45);
+}
+
+.heroIndex {
+  position: absolute;
+  bottom: 30px;
+  left: max(7.5vw, calc((100vw - 1280px) / 2));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--brand);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.heroIndexDivider {
+  width: 32px;
+  height: 1px;
+  background: var(--brand);
+  opacity: 0.5;
+}
+
+/* =========================================
+   EXPLORER SECTION
+========================================= */
+
+.explorer {
+  position: relative;
+  padding: 100px 24px 110px;
+  background: #ffffff;
+}
+
+.explorerInner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.explorerHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 50px;
+  margin-bottom: 48px;
+}
+
+.sectionEyebrow {
+  display: inline-block;
+  margin-bottom: 17px;
+  color: var(--brand);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.explorerHeading {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.8rem, 4.2vw, 4.4rem);
+  font-weight: 500;
+  line-height: 0.99;
+  letter-spacing: -0.035em;
+}
+
+.explorerHeading span {
+  color: var(--brand);
+}
+
+.explorerIntro {
+  max-width: 400px;
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   SERVICE SELECTOR + PANEL
+========================================= */
+
+.explorerLayout {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.78fr) minmax(0, 1.65fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.serviceSelector {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 25px 22px 17px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.selectorLabel {
+  margin-bottom: 17px;
+  color: var(--muted-light);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.serviceList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.serviceTab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px 1fr 18px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  padding: 13px 14px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: #f8f9fc;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 220ms ease,
+    background 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.serviceTab:hover {
+  transform: translateX(3px);
+  border-color: rgba(41, 54, 132, 0.2);
+  background: var(--brand-soft);
+}
+
+.serviceTabActive {
+  transform: translateX(3px);
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #ffffff;
+  box-shadow: 0 9px 22px rgba(41, 54, 132, 0.16);
+}
+
+.serviceTabActive:hover {
+  border-color: var(--brand-dark);
+  background: var(--brand-dark);
+}
+
+.serviceNumber {
+  color: var(--brand);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.serviceTabActive .serviceNumber {
+  color: #ffffff;
+}
+
+.serviceTabName {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.serviceTabArrow {
+  color: var(--brand);
+  font-size: 16px;
+  text-align: right;
+  transition: transform 200ms ease;
+}
+
+.serviceTab:hover .serviceTabArrow {
+  transform: translate(2px, -2px);
+}
+
+.serviceTabActive .serviceTabArrow {
+  color: #ffffff;
+}
+
+.selectorFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 23px;
+  color: var(--muted-light);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+
+/* =========================================
+   ACTIVE SERVICE PANEL
+========================================= */
+
+.servicePanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 570px;
+  padding: 28px 34px 30px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(
+      circle at 78% 24%,
+      rgba(238, 240, 251, 0.95),
+      transparent 36%
+    ),
+    #fbfbfd;
+  animation: panelEnter 380ms ease both;
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panelTopline {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--brand);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.panelNumber {
+  color: rgba(41, 54, 132, 0.25);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 27px;
+  letter-spacing: 0;
+}
+
+.visualStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 210px;
+  overflow: hidden;
+}
+
+.visualStage::before {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(41, 54, 132, 0.09);
+  border-radius: 50%;
+  content: "";
+}
+
+.visualStage::after {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(41, 54, 132, 0.08);
+  border-radius: 50%;
+  content: "";
+}
+
+/* =========================================
+   FUNDING VISUAL
+========================================= */
+
+.fundingArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 220px;
+}
+
+.fundingFrame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  height: 150px;
+  border: 1px solid rgba(41, 54, 132, 0.28);
+  transform: perspective(500px) rotateY(-12deg);
+}
+
+.fundingFrameInner {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(41, 54, 132, 0.16);
+}
+
+.fundingPillar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 35px;
+  height: 104px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    #1d2766,
+    #4656a8,
+    #293684
+  );
+}
+
+.fundingBeam {
+  position: absolute;
+  top: 29px;
+  left: 50%;
+  width: 125px;
+  height: 5px;
+  transform: translateX(-50%);
+  background: var(--brand);
+}
+
+.fundingCore {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 56px;
+  transform: translateX(-50%);
+  background: #ffffff;
+  color: var(--brand);
+  box-shadow: 0 5px 20px rgba(41, 54, 132, 0.1);
+}
+
+.fundingCore span {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.fundingCore small {
+  margin-top: 3px;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.artCaption {
+  position: absolute;
+  bottom: 0;
+  color: var(--brand);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+/* =========================================
+   REPORTS VISUAL
+========================================= */
+
+.reportArt {
+  position: relative;
+  width: 220px;
+  height: 185px;
+}
+
+.reportBack {
+  position: absolute;
+  top: 10px;
+  left: 40px;
+  width: 125px;
+  height: 155px;
+  transform: rotate(8deg);
+  border: 1px solid rgba(41, 54, 132, 0.2);
+  background: var(--brand-soft);
+}
+
+.reportSheet {
+  position: absolute;
+  top: 0;
+  left: 28px;
+  width: 135px;
+  height: 166px;
+  padding: 16px 14px;
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(41, 54, 132, 0.1);
+}
+
+.reportBrand {
+  color: var(--brand);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.reportHeadingLine {
+  width: 75%;
+  height: 5px;
+  margin-top: 17px;
+  background: var(--brand);
+  opacity: 0.8;
+}
+
+.reportLine {
+  width: 100%;
+  height: 2px;
+  margin-top: 10px;
+  background: #dfe2ed;
+}
+
+.reportLineShort {
+  width: 65%;
+  height: 2px;
+  margin-top: 6px;
+  background: #dfe2ed;
+}
+
+.reportChart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 48px;
+  margin-top: 16px;
+  padding: 5px 9px;
+  border-bottom: 1px solid var(--line-strong);
+  background: #f7f8fc;
+}
+
+.reportChart i {
+  display: block;
+  width: 9px;
+  background: var(--brand);
+}
+
+.reportChart i:nth-child(1) {
+  height: 30%;
+  opacity: 0.55;
+}
+
+.reportChart i:nth-child(2) {
+  height: 48%;
+  opacity: 0.68;
+}
+
+.reportChart i:nth-child(3) {
+  height: 62%;
+  opacity: 0.8;
+}
+
+.reportChart i:nth-child(4) {
+  height: 78%;
+  opacity: 0.9;
+}
+
+.reportChart i:nth-child(5) {
+  height: 95%;
+}
+
+.reportBottomLine {
+  width: 70%;
+  height: 2px;
+  margin-top: 12px;
+  background: #dfe2ed;
+}
+
+.reportSeal {
+  position: absolute;
+  right: 6px;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--brand);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--brand);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 22px;
+}
+
+/* =========================================
+   BRIDGE VISUAL
+========================================= */
+
+.bridgeArt {
+  position: relative;
+  width: min(100%, 330px);
+  height: 180px;
+  overflow: hidden;
+}
+
+.bridgeSun {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 125px;
+  height: 125px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(41, 54, 132, 0.14);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(238, 240, 251, 0.95),
+    rgba(238, 240, 251, 0.05) 70%
+  );
+}
+
+.bridgeDeck {
+  position: absolute;
+  bottom: 32px;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--brand);
+}
+
+.bridgeArch {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  width: 210px;
+  height: 105px;
+  transform: translateX(-50%);
+  border: 3px solid var(--brand);
+  border-bottom: 0;
+  border-radius: 110px 110px 0 0;
+}
+
+.bridgeCable {
+  position: absolute;
+  bottom: 38px;
+  width: 1px;
+  height: 65px;
+  transform-origin: bottom;
+  background: rgba(41, 54, 132, 0.55);
+}
+
+.cableOne {
+  left: 23%;
+  height: 50px;
+}
+
+.cableTwo {
+  left: 36%;
+  height: 75px;
+}
+
+.cableThree {
+  right: 36%;
+  height: 75px;
+}
+
+.cableFour {
+  right: 23%;
+  height: 50px;
+}
+
+/* =========================================
+   INSURANCE VISUAL
+========================================= */
+
+.insuranceArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 230px;
+  height: 190px;
+}
+
+.insuranceOrbit {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(41, 54, 132, 0.16);
+  border-radius: 50%;
+}
+
+.insuranceRing {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border: 1px dashed rgba(41, 54, 132, 0.25);
+  border-radius: 50%;
+}
+
+.insuranceShield {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 102px;
+  clip-path: polygon(50% 0, 94% 15%, 88% 70%, 50% 100%, 12% 70%, 6% 15%);
+  background: var(--brand);
+  filter: drop-shadow(0 9px 12px rgba(41, 54, 132, 0.2));
+}
+
+.shieldInner {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 88px;
+  clip-path: polygon(50% 0, 94% 15%, 88% 70%, 50% 100%, 12% 70%, 6% 15%);
+  background: #ffffff;
+}
+
+.shieldCheck {
+  color: var(--brand);
+  font-size: 34px;
+  font-weight: 400;
+}
+
+/* =========================================
+   PANEL CONTENT
+========================================= */
+
+.panelContent {
+  position: relative;
+  z-index: 2;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.panelCopy h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.panelDetail {
+  max-width: 620px;
+  margin: 11px 0 0;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.panelDescription {
+  max-width: 680px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.keywordRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.keywordRow span {
+  padding: 7px 10px;
+  border: 1px solid rgba(41, 54, 132, 0.16);
+  border-radius: 2px;
+  background: #ffffff;
+  color: var(--brand);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.panelLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--brand);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 700;
+  transition:
+    color 200ms ease,
+    gap 200ms ease;
+}
+
+.panelLink:hover {
+  gap: 27px;
+  color: var(--brand-dark);
+}
+
+.panelLinkArrow {
+  font-size: 16px;
+}
+
+.panelCorner {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  color: rgba(41, 54, 132, 0.055);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 65px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* =========================================
+   INTEGRATED APPROACH
+========================================= */
+
+.approach {
+  padding: 95px 24px 105px;
+  background: var(--brand-pale);
+  border-top: 1px solid var(--line);
+}
+
+.approachInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(50px, 8vw, 120px);
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.approachVisual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.approachOrbit {
+  position: absolute;
+  border: 1px solid rgba(41, 54, 132, 0.17);
+  border-radius: 50%;
+}
+
+.orbitOne {
+  width: 78%;
+  height: 78%;
+}
+
+.orbitOne::before,
+.orbitOne::after {
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed rgba(41, 54, 132, 0.18);
+  border-radius: 50%;
+  content: "";
+}
+
+.orbitOne::after {
+  inset: 25%;
+  border-style: solid;
+  opacity: 0.7;
+}
+
+.approachCore {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #ffffff;
+  box-shadow: 0 12px 35px rgba(41, 54, 132, 0.2);
+}
+
+.approachCore span {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.approachCore small {
+  margin-top: 7px;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.approachNode {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border: 1px solid rgba(41, 54, 132, 0.18);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--brand);
+  box-shadow: 0 6px 20px rgba(41, 54, 132, 0.07);
+}
+
+.approachNode span {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.approachNode small {
+  margin-top: 5px;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nodeOne {
+  top: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nodeTwo {
+  top: 50%;
+  right: 1%;
+  transform: translateY(-50%);
+}
+
+.nodeThree {
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nodeFour {
+  top: 50%;
+  left: 1%;
+  transform: translateY(-50%);
+}
+
+/* =========================================
+   APPROACH CONTENT
+========================================= */
+
+.approachContent {
+  max-width: 510px;
+}
+
+.approachContent h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.7rem, 4vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.approachContent h2 span {
+  color: var(--brand);
+}
+
+.approachContent p {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.approachContent p + p {
+  margin-top: 12px;
+}
+
+.approachBottom {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 32px;
+  color: var(--brand);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.approachAccentLine {
+  display: block;
+  width: 50px;
+  height: 1px;
+  background: var(--brand);
+}
+
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 620px;
+    padding-inline: 6vw;
+  }
+
+  .heroIndex {
+    left: 6vw;
+  }
+
+  .heroFooter {
+    right: 6vw;
+  }
+
+  .explorerLayout {
+    grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.4fr);
+    gap: 18px;
+  }
+
+  .servicePanel {
+    padding-inline: 25px;
+  }
+
+  .approachInner {
+    gap: 50px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE / SMALL TABLET
+========================================= */
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 620px;
+    align-items: center;
+    padding: 90px 26px 105px;
+  }
+
+  .heroImage {
+    background-position: 64% center;
+    opacity: 0.38;
+  }
+
+  .heroOverlay {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.97),
+      rgba(255, 255, 255, 0.83)
+    );
+  }
+
+  .heroContent {
+    padding: 0;
+  }
+
+  .heroTitle {
+    font-size: clamp(3.35rem, 10vw, 5rem);
+  }
+
+  .heroDescription {
+    max-width: 540px;
+    margin-top: 24px;
+    font-size: 13px;
+  }
+
+  .heroFooter {
+    right: 26px;
+    bottom: 26px;
+    font-size: 7px;
+  }
+
+  .heroIndex {
+    bottom: 26px;
+    left: 26px;
+    font-size: 8px;
+  }
+
+  .heroFooterLine {
+    width: 25px;
+  }
+
+  .explorer {
+    padding: 75px 20px;
+  }
+
+  .explorerHeader {
+    display: block;
+    margin-bottom: 32px;
+  }
+
+  .explorerHeading {
+    font-size: clamp(2.8rem, 9vw, 3.8rem);
+  }
+
+  .explorerIntro {
+    max-width: 540px;
+    margin-top: 20px;
+  }
+
+  .explorerLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .serviceSelector {
+    padding: 20px;
+  }
+
+  .serviceList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .serviceTab {
+    grid-template-columns: 25px 1fr 14px;
+    min-height: 75px;
+    padding: 11px 9px;
+    gap: 7px;
+  }
+
+  .serviceTabName {
+    font-size: 10px;
+  }
+
+  .selectorFooter {
+    margin-top: 17px;
+  }
+
+  .servicePanel {
+    min-height: 550px;
+    padding: 23px 22px 25px;
+  }
+
+  .visualStage {
+    min-height: 205px;
+  }
+
+  .approach {
+    padding: 75px 22px;
+  }
+
+  .approachInner {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .approachVisual {
+    width: min(100%, 380px);
+  }
+
+  .approachContent {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+  .hero {
+    min-height: 590px;
+    padding-inline: 21px;
+  }
+
+  .heroTitle {
+    font-size: 3.25rem;
+  }
+
+  .heroDescription {
+    font-size: 12px;
+  }
+
+  .heroFooter {
+    gap: 7px;
+    font-size: 6px;
+    letter-spacing: 0.1em;
+  }
+
+  .heroIndex {
+    gap: 7px;
+  }
+
+  .explorer {
+    padding-inline: 16px;
+  }
+
+  .serviceSelector {
+    padding: 15px;
+  }
+
+  .serviceTab {
+    grid-template-columns: 22px 1fr 10px;
+    gap: 5px;
+    padding-inline: 7px;
+  }
+
+  .serviceNumber {
+    font-size: 17px;
+  }
+
+  .serviceTabName {
+    font-size: 9px;
+  }
+
+  .servicePanel {
+    padding-inline: 17px;
+  }
+
+  .panelTopline {
+    font-size: 8px;
+  }
+
+  .panelCopy h3 {
+    font-size: 2rem;
+  }
+
+  .panelDescription {
+    font-size: 11px;
+  }
+
+  .keywordRow {
+    gap: 6px;
+  }
+
+  .keywordRow span {
+    font-size: 8px;
+  }
+
+  .approachNode {
+    width: 75px;
+    height: 75px;
+  }
+
+  .approachNode small {
+    font-size: 5px;
+  }
+
+  .approachCore {
+    width: 108px;
+    height: 108px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .servicesPage *,
+  .servicesPage *::before,
+  .servicesPage *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   DESKTOP VIEWPORT CONTROL
+   Header allowance: 88px
+   Each major section fits one viewport.
+========================================= */
+
+@media (min-width: 761px) {
+  .hero,
+  .explorer,
+  .approach {
+    height: calc(100svh - 88px);
+    min-height: 620px;
+    max-height: 900px;
+  }
+
+  /* HERO */
+  .hero {
+    padding-top: 48px;
+    padding-bottom: 65px;
+  }
+
+  .heroContent {
+    padding: 0;
+    max-width: 740px;
+  }
+
+  .heroTitle {
+    font-size: clamp(3.4rem, 5.2vw, 5.2rem);
+    line-height: 0.94;
+  }
+
+  .heroDescription {
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .heroButton {
+    min-height: 46px;
+    margin-top: 23px;
+  }
+
+  /* SERVICE EXPLORER */
+  .explorer {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 24px;
+  }
+
+  .explorerInner {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .explorerHeader {
+    flex: 0 0 auto;
+    align-items: flex-end;
+    margin-bottom: 24px;
+  }
+
+  .sectionEyebrow {
+    margin-bottom: 10px;
+  }
+
+  .explorerHeading {
+    font-size: clamp(2.5rem, 3.4vw, 3.6rem);
+    line-height: 0.96;
+  }
+
+  .explorerIntro {
+    max-width: 360px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .explorerLayout {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(245px, 0.78fr) minmax(0, 1.65fr);
+    gap: 20px;
+  }
+
+  .serviceSelector {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .serviceList {
+    gap: 6px;
+  }
+
+  .serviceTab {
+    min-height: 62px;
+    padding: 9px 12px;
+  }
+
+  .servicePanel {
+    min-height: 0;
+    height: 100%;
+    padding: 20px 26px;
+  }
+
+  .visualStage {
+    min-height: 0;
+    flex: 1;
+  }
+
+  .fundingArt,
+  .reportArt,
+  .bridgeArt,
+  .insuranceArt {
+    transform: scale(0.82);
+  }
+
+  .panelContent {
+    flex: 0 0 auto;
+    padding-top: 14px;
+  }
+
+  .panelCopy h3 {
+    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+  }
+
+  .panelDetail {
+    margin-top: 7px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .panelDescription {
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.55;
+  }
+
+  .keywordRow {
+    gap: 6px;
+    margin-top: 11px;
+  }
+
+  .keywordRow span {
+    padding: 5px 8px;
+    font-size: 8px;
+  }
+
+  .panelLink {
+    margin-top: 12px;
+  }
+
+  /* INTEGRATED APPROACH */
+  .approach {
+    display: flex;
+    align-items: center;
+    padding: 35px 24px;
+  }
+
+  .approachInner {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 55px;
+    max-height: 100%;
+  }
+
+  .approachVisual {
+    width: min(100%, 390px);
+  }
+
+  .approachContent h2 {
+    font-size: clamp(2.7rem, 3.6vw, 3.8rem);
+  }
+
+  .approachContent p {
+    margin-top: 15px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .approachBottom {
+    margin-top: 22px;
+  }
+}
+
+/* Short desktop screens */
+@media (min-width: 761px) and (max-height: 780px) {
+  .hero,
+  .explorer,
+  .approach {
+    min-height: 560px;
+  }
+
+  .explorer {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .explorerHeader {
+    margin-bottom: 15px;
+  }
+
+  .servicePanel {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .approach {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .approachVisual {
+    width: min(100%, 330px);
+  }
+}
