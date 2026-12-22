@@ -11,14 +11,14 @@ export default function DisclaimerModal() {
   const [isChecked, setIsChecked] = useState(false);
 
   useEffect(() => {
-    // Check whether the visitor has already accepted in this session.
     try {
       const accepted = sessionStorage.getItem(STORAGE_KEY);
+
       if (accepted === "true") {
         setHasAccepted(true);
       }
     } catch {
-      // If storage is unavailable, keep the disclaimer visible.
+      // Keep the disclaimer visible if storage is unavailable.
     }
   }, []);
 
@@ -58,30 +58,38 @@ export default function DisclaimerModal() {
         aria-labelledby="disclaimer-title"
         aria-describedby="disclaimer-description"
       >
-        {/* Brand Header */}
-        <div className={styles.brandHeader}>
-          <div className={styles.logoContainer}>
-            <img
-              src="/images/LBC-LOGO-CIRCLE.png"
-              alt="Law Bridge Capital"
-              className={styles.logo}
-            />
+        {/* Compact Brand Header */}
+        <header className={styles.brandHeader}>
+          <div className={styles.brandIdentity}>
+            <div className={styles.logoContainer}>
+              <img
+                src="/images/LBC-LOGO-CIRCLE.png"
+                alt="Law Bridge Capital"
+                className={styles.logo}
+              />
+            </div>
+
+            <div className={styles.brandText}>
+              <span className={styles.brandName}>
+                LAW BRIDGE CAPITAL
+              </span>
+
+              <span className={styles.brandSubtitle}>
+                Legal Process Funding & Consultancy
+              </span>
+            </div>
           </div>
 
-          <span className={styles.brandName}>
-            LAW BRIDGE CAPITAL
+          <span className={styles.headerLabel}>
+            WEBSITE DISCLAIMER
           </span>
-
-          <span className={styles.brandSubtitle}>
-            Legal Process Funding & Consultancy
-          </span>
-        </div>
+        </header>
 
         <div className={styles.divider} />
 
-        {/* Disclaimer Content */}
-        <div className={styles.content}>
-          <div className={styles.titleSection}>
+        {/* Main Content */}
+        <main className={styles.content}>
+          <section className={styles.titleSection}>
             <span className={styles.eyebrow}>
               IMPORTANT INFORMATION
             </span>
@@ -94,60 +102,77 @@ export default function DisclaimerModal() {
               Please read the following notice carefully before accessing
               our website.
             </p>
+          </section>
+
+          {/* Two-column information area */}
+          <div className={styles.informationGrid}>
+            <section
+              className={styles.notice}
+              id="disclaimer-description"
+            >
+              <div className={styles.sectionHeading}>
+                <span className={styles.sectionNumber}>01</span>
+                <h2>Important Notice</h2>
+              </div>
+
+              <div className={styles.noticeBody}>
+                <p>
+                  Law Bridge Capital operates as an independent Legal Process
+                  Funding and Consultancy organization. It is neither a law
+                  firm nor a provider of legal advice or representation.
+                </p>
+
+                <p>
+                  The content of this website is for informational purposes
+                  only. Users access this site voluntarily and understand
+                  that no solicitation or advertisement is intended.
+                </p>
+
+                <p>
+                  Any legal representation work, where required, is carried
+                  out exclusively by independent advocates or law firms
+                  engaged directly by clients.
+                </p>
+              </div>
+            </section>
+
+            <section className={styles.acknowledgement}>
+              <div className={styles.sectionHeading}>
+                <span className={styles.sectionNumber}>02</span>
+                <h2>User Acknowledgement</h2>
+              </div>
+
+              <p className={styles.acknowledgementIntro}>
+                By accessing this website, you acknowledge that:
+              </p>
+
+              <ul>
+                <li>
+                  No invitation or inducement has been made to solicit work.
+                </li>
+
+                <li>
+                  Engagements are limited to consultancy, funding facilitation,
+                  and coordination.
+                </li>
+
+                <li>
+                  Law Bridge Capital’s services comply with the ethical and
+                  statutory boundaries applicable under Indian law.
+                </li>
+              </ul>
+            </section>
           </div>
 
-          <div
-            className={styles.notice}
-            id="disclaimer-description"
-          >
-            <h2>Important Notice</h2>
-
-            <p>
-              Law Bridge Capital operates as an independent Legal Process
-              Funding and Consultancy organization. It is neither a law
-              firm nor a provider of legal advice or representation.
-            </p>
-
-            <p>
-              The content of this website is for informational purposes
-              only. Users access this site voluntarily and understand
-              that no solicitation or advertisement is intended.
-            </p>
-
-            <p>
-              Any legal representation work, where required, is carried
-              out exclusively by independent advocates or law firms
-              engaged directly by clients.
-            </p>
-          </div>
-
-          <div className={styles.acknowledgement}>
-            <h2>By accessing this website, you acknowledge that:</h2>
-
-            <ul>
-              <li>
-                No invitation or inducement has been made to solicit work.
-              </li>
-
-              <li>
-                Engagements are limited to consultancy, funding facilitation,
-                and coordination.
-              </li>
-
-              <li>
-                Law Bridge Capital’s services comply with the ethical and
-                statutory boundaries applicable under Indian law.
-              </li>
-            </ul>
-          </div>
-
-          {/* Mandatory Acceptance */}
-          <div className={styles.acceptanceSection}>
+          {/* Acceptance */}
+          <section className={styles.acceptanceSection}>
             <label className={styles.checkboxLabel}>
               <input
                 type="checkbox"
                 checked={isChecked}
-                onChange={(event) => setIsChecked(event.target.checked)}
+                onChange={(event) =>
+                  setIsChecked(event.target.checked)
+                }
               />
 
               <span className={styles.customCheckbox}>
@@ -170,11 +195,15 @@ export default function DisclaimerModal() {
                 framework and statutory limits under Indian law.
               </span>
             </label>
-          </div>
+          </section>
 
           {/* Action */}
           <div className={styles.actionSection}>
-            <span className={styles.requiredNote}>
+            <span
+              className={`${styles.requiredNote} ${
+                isChecked ? styles.acceptedNote : ""
+              }`}
+            >
               {isChecked
                 ? "Thank you. You may now continue."
                 : "Please accept the disclaimer to proceed."}
@@ -187,17 +216,23 @@ export default function DisclaimerModal() {
               onClick={handleAccept}
             >
               Accept & Continue
-
               <span aria-hidden="true">↗</span>
             </button>
           </div>
-        </div>
+        </main>
 
         {/* Footer */}
-        <div className={styles.modalFooter}>
-          <span>© {new Date().getFullYear()} Law Bridge Capital</span>
-          <span>Professional. Ethical. Independent.</span>
-        </div>
+        <footer className={styles.modalFooter}>
+          <span>
+            © {new Date().getFullYear()} Law Bridge Capital
+          </span>
+
+          <span className={styles.footerDivider} />
+
+          <span>
+            Professional. Ethical. Independent.
+          </span>
+        </footer>
       </div>
     </div>
   );

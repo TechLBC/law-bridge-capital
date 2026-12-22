@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 18px;
   overflow-y: auto;
   background: rgba(8, 24, 45, 0.78);
   backdrop-filter: blur(9px);
@@ -16,31 +16,40 @@
 
 .modal {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 920px;
-  max-height: calc(100vh - 48px);
+  max-width: 940px;
+  max-height: calc(100dvh - 36px);
   overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.8);
   background: #ffffff;
   box-shadow: 0 30px 100px rgba(0, 20, 48, 0.3);
   animation: modalEnter 300ms ease both;
 }
 
-/* Brand */
+/* Brand Header */
+
 .brandHeader {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  padding: 30px 30px 24px;
-  text-align: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 34px;
+}
+
+.brandIdentity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
 }
 
 .logoContainer {
   display: grid;
-  width: 65px;
-  height: 65px;
+  width: 47px;
+  height: 47px;
+  flex: 0 0 auto;
   place-items: center;
-  margin-bottom: 12px;
   border: 1px solid #e5edf5;
   border-radius: 50%;
   background: #ffffff;
@@ -48,47 +57,62 @@
 
 .logo {
   display: block;
-  width: 53px;
-  height: 53px;
+  width: 39px;
+  height: 39px;
   object-fit: contain;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .brandName {
   color: var(--lbc-blue-dark, #003b75);
-  font-size: 0.77rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.15em;
 }
 
 .brandSubtitle {
-  margin-top: 6px;
   color: #8491a1;
-  font-size: 0.66rem;
-  letter-spacing: 0.045em;
+  font-size: 0.65rem;
+  letter-spacing: 0.025em;
+}
+
+.headerLabel {
+  color: #8a96a5;
+  font-size: 0.61rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
 }
 
 .divider {
-  width: calc(100% - 64px);
+  width: calc(100% - 68px);
   height: 1px;
+  flex: 0 0 auto;
   margin: 0 auto;
   background: #e9edf2;
 }
 
-/* Main content */
+/* Main Content */
+
 .content {
-  padding: 32px 58px 38px;
+  padding: 20px 36px 21px;
 }
 
 .titleSection {
-  margin-bottom: 30px;
+  margin-bottom: 20px;
   text-align: center;
 }
 
 .eyebrow {
   display: inline-block;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   color: var(--lbc-blue, #0054a6);
-  font-size: 0.64rem;
+  font-size: 0.59rem;
   font-weight: 750;
   letter-spacing: 0.17em;
 }
@@ -97,85 +121,118 @@
   margin: 0;
   color: var(--lbc-blue-dark, #003b75);
   font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
   font-weight: 600;
   line-height: 1.1;
 }
 
 .titleDescription {
-  margin: 12px 0 0;
+  margin: 7px 0 0;
   color: #788596;
-  font-size: 0.8rem;
-  line-height: 1.7;
+  font-size: 0.74rem;
+  line-height: 1.5;
 }
 
-/* Important notice */
+/* Two-column information layout */
+
+.informationGrid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
 .notice {
-  padding: 24px 27px;
+  padding: 17px 19px;
   border: 1px solid #e3ebf4;
   border-left: 3px solid var(--lbc-blue, #0054a6);
   background: #f7f9fc;
 }
 
-.notice h2,
-.acknowledgement h2 {
-  margin: 0 0 15px;
+.acknowledgement {
+  padding: 17px 19px;
+  border: 1px solid #e3ebf4;
+  background: #ffffff;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.sectionNumber {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+  background: #eaf2fc;
+  color: var(--lbc-blue, #0054a6);
+  font-size: 0.57rem;
+  font-weight: 800;
+}
+
+.sectionHeading h2 {
+  margin: 0;
   color: #18334f;
-  font-size: 0.88rem;
+  font-size: 0.81rem;
   font-weight: 750;
 }
 
+.noticeBody {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
 .notice p {
-  margin: 0 0 12px;
+  margin: 0;
   color: #536276;
-  font-size: 0.79rem;
-  line-height: 1.85;
+  font-size: 0.72rem;
+  line-height: 1.65;
 }
 
-.notice p:last-child {
-  margin-bottom: 0;
-}
-
-/* Acknowledgement */
-.acknowledgement {
-  margin-top: 26px;
-}
-
-.acknowledgement h2 {
-  margin-bottom: 12px;
+.acknowledgementIntro {
+  margin: 0 0 10px;
+  color: #536276;
+  font-size: 0.72rem;
+  line-height: 1.55;
 }
 
 .acknowledgement ul {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
   margin: 0;
-  padding-left: 21px;
+  padding-left: 18px;
   color: #536276;
-  font-size: 0.79rem;
-  line-height: 1.7;
+  font-size: 0.71rem;
+  line-height: 1.55;
 }
 
 .acknowledgement li {
-  padding-left: 4px;
+  padding-left: 3px;
 }
 
 .acknowledgement li::marker {
   color: var(--lbc-blue, #0054a6);
 }
 
-/* Acceptance checkbox */
+/* Acceptance */
+
 .acceptanceSection {
-  margin-top: 29px;
-  padding: 19px 21px;
+  margin-top: 15px;
+  padding: 12px 16px;
   border: 1px solid #dce7f2;
   background: #f3f7fb;
 }
 
 .checkboxLabel {
   display: flex;
-  align-items: flex-start;
-  gap: 13px;
+  align-items: center;
+  gap: 11px;
   cursor: pointer;
 }
 
@@ -189,10 +246,9 @@
 
 .customCheckbox {
   display: grid;
+  width: 19px;
+  height: 19px;
   flex: 0 0 auto;
-  width: 21px;
-  height: 21px;
-  margin-top: 1px;
   place-items: center;
   border: 1.5px solid #9baec2;
   background: #ffffff;
@@ -203,8 +259,8 @@
 }
 
 .customCheckbox svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
 }
 
 .checkboxLabel input:checked + .customCheckbox {
@@ -219,36 +275,41 @@
 
 .acceptanceText {
   color: #56677b;
-  font-size: 0.76rem;
-  line-height: 1.7;
+  font-size: 0.69rem;
+  line-height: 1.5;
 }
 
-/* Action button */
+/* Action */
+
 .actionSection {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  margin-top: 24px;
+  gap: 15px;
+  margin-top: 14px;
 }
 
 .requiredNote {
   color: #8995a4;
-  font-size: 0.7rem;
-  line-height: 1.5;
+  font-size: 0.67rem;
+  line-height: 1.4;
+}
+
+.acceptedNote {
+  color: #24764f;
 }
 
 .acceptButton {
   display: inline-flex;
-  min-height: 51px;
+  min-height: 42px;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 0 24px;
+  gap: 17px;
+  padding: 0 21px;
   border: 1px solid var(--lbc-blue-dark, #003b75);
   background: var(--lbc-blue-dark, #003b75);
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 0.73rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -268,7 +329,7 @@
 }
 
 .acceptButton span {
-  font-size: 1rem;
+  font-size: 0.95rem;
   transition: transform 180ms ease;
 }
 
@@ -284,21 +345,241 @@
   opacity: 0.8;
 }
 
-/* Bottom footer */
+/* Footer */
+
 .modalFooter {
   display: flex;
+  min-height: 42px;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  padding: 17px 30px;
+  gap: 12px;
+  padding: 10px 34px;
   border-top: 1px solid #e9edf2;
   background: #fbfcfe;
   color: #8995a4;
-  font-size: 0.65rem;
+  font-size: 0.61rem;
   letter-spacing: 0.025em;
 }
 
+.footerDivider {
+  width: 1px;
+  height: 12px;
+  margin-left: auto;
+  margin-right: auto;
+  background: #dce3eb;
+}
+
+/* Compact desktop screens */
+
+@media (max-height: 760px) and (min-width: 769px) {
+  .content {
+    padding-top: 14px;
+    padding-bottom: 15px;
+  }
+
+  .titleSection {
+    margin-bottom: 14px;
+  }
+
+  .notice,
+  .acknowledgement {
+    padding: 13px 16px;
+  }
+
+  .noticeBody {
+    gap: 7px;
+  }
+
+  .acknowledgement ul {
+    gap: 7px;
+  }
+
+  .acceptanceSection {
+    margin-top: 11px;
+    padding: 10px 13px;
+  }
+
+  .actionSection {
+    margin-top: 10px;
+  }
+
+  .acceptButton {
+    min-height: 39px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .overlay {
+    padding: 16px;
+  }
+
+  .modal {
+    max-height: calc(100dvh - 32px);
+  }
+
+  .brandHeader {
+    padding: 14px 22px;
+  }
+
+  .content {
+    padding: 20px 23px;
+  }
+
+  .informationGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .notice,
+  .acknowledgement {
+    padding: 15px;
+  }
+
+  .modalFooter {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+  .overlay {
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .modal {
+    max-height: calc(100dvh - 20px);
+  }
+
+  .brandHeader {
+    padding: 13px 16px;
+  }
+
+  .brandIdentity {
+    gap: 10px;
+  }
+
+  .logoContainer {
+    width: 41px;
+    height: 41px;
+  }
+
+  .logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brandName {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  .brandSubtitle {
+    font-size: 0.57rem;
+  }
+
+  .headerLabel {
+    display: none;
+  }
+
+  .divider {
+    width: calc(100% - 32px);
+  }
+
+  .content {
+    padding: 19px 15px 17px;
+  }
+
+  .titleSection {
+    margin-bottom: 17px;
+  }
+
+  .titleSection h1 {
+    font-size: 1.85rem;
+  }
+
+  .titleDescription {
+    font-size: 0.7rem;
+  }
+
+  .informationGrid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .notice,
+  .acknowledgement {
+    padding: 14px;
+  }
+
+  .notice p,
+  .acknowledgementIntro,
+  .acknowledgement ul {
+    font-size: 0.7rem;
+  }
+
+  .acceptanceSection {
+    margin-top: 12px;
+    padding: 12px;
+  }
+
+  .checkboxLabel {
+    align-items: flex-start;
+  }
+
+  .acceptanceText {
+    font-size: 0.68rem;
+  }
+
+  .actionSection {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .requiredNote {
+    text-align: center;
+  }
+
+  .acceptButton {
+    width: 100%;
+    min-height: 43px;
+  }
+
+  .modalFooter {
+    align-items: center;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .footerDivider {
+    display: none;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .modal {
+    animation: none;
+  }
+
+  .acceptButton,
+  .acceptButton span,
+  .customCheckbox {
+    transition: none;
+  }
+}
+
 /* Animations */
+
 @keyframes overlayEnter {
   from {
     opacity: 0;
@@ -318,131 +599,5 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-/* Tablet */
-@media (max-width: 768px) {
-  .overlay {
-    padding: 16px;
-  }
-
-  .modal {
-    max-height: calc(100vh - 32px);
-  }
-
-  .content {
-    padding: 28px 30px 32px;
-  }
-
-  .brandHeader {
-    padding: 25px 20px 20px;
-  }
-
-  .notice {
-    padding: 20px;
-  }
-}
-
-/* Mobile */
-@media (max-width: 520px) {
-  .overlay {
-    align-items: flex-start;
-    padding: 10px;
-  }
-
-  .modal {
-    max-height: calc(100dvh - 20px);
-  }
-
-  .brandHeader {
-    padding: 20px 15px 17px;
-  }
-
-  .logoContainer {
-    width: 55px;
-    height: 55px;
-  }
-
-  .logo {
-    width: 45px;
-    height: 45px;
-  }
-
-  .brandName {
-    font-size: 0.7rem;
-  }
-
-  .content {
-    padding: 24px 18px 25px;
-  }
-
-  .titleSection {
-    margin-bottom: 22px;
-  }
-
-  .titleSection h1 {
-    font-size: 2rem;
-  }
-
-  .titleDescription {
-    font-size: 0.73rem;
-  }
-
-  .notice {
-    padding: 17px;
-  }
-
-  .notice p,
-  .acknowledgement ul {
-    font-size: 0.74rem;
-  }
-
-  .acknowledgement {
-    margin-top: 22px;
-  }
-
-  .acceptanceSection {
-    margin-top: 23px;
-    padding: 15px;
-  }
-
-  .acceptanceText {
-    font-size: 0.71rem;
-  }
-
-  .actionSection {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 13px;
-  }
-
-  .requiredNote {
-    text-align: center;
-  }
-
-  .acceptButton {
-    width: 100%;
-  }
-
-  .modalFooter {
-    align-items: center;
-    flex-direction: column;
-    gap: 7px;
-    padding: 15px;
-    text-align: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .overlay,
-  .modal {
-    animation: none;
-  }
-
-  .acceptButton,
-  .acceptButton span,
-  .customCheckbox {
-    transition: none;
   }
 }
