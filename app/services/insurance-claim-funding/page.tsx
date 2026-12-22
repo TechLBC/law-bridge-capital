@@ -1,640 +1,519 @@
 
-import Link from "next/link";
-import styles from "./page.module.css";
-import ContactCTA from "../../../components/ContactCTA";
+"use client";
 
-const evaluationAreas = [
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  BriefcaseBusiness,
+  Building2,
+  CarFront,
+  Check,
+  ChevronRight,
+  ClipboardCheck,
+  FileSearch,
+  FileText,
+  Gavel,
+  HeartPulse,
+  Home,
+  Scale,
+  ShieldCheck,
+  Ship,
+  Users,
+} from "lucide-react";
+import styles from "./page.module.css";
+
+import type { Variants } from "framer-motion";
+
+const reveal: Variants = {
+  hidden: { opacity: 0, y: 22 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const designedFor = [
   {
     number: "01",
-    title: "Business Profile Assessment",
-    summary: "Establish the identity and operating profile of the business.",
-    checks: [
-      "Constitution of business",
-      "Incorporation details",
-      "Registered office verification",
-      "GST profile analysis",
-      "Business activity mapping",
-      "Industry assessment",
-    ],
+    icon: HeartPulse,
+    title: "Life, health & personal accident",
+    description: "Disputes involving life, medical and personal accident insurance policies.",
   },
   {
     number: "02",
-    title: "Credit Intelligence Assessment",
-    summary: "Review available indicators of financial exposure and credit behaviour.",
-    checks: [
-      "Credit behaviour indicators",
-      "Existing financial exposure",
-      "Banking relationship assessment",
-      "Repayment pattern observations",
-      "Credit discipline indicators",
-    ],
+    icon: CarFront,
+    title: "Motor & vehicle insurance",
+    description: "Disputed vehicle damage, loss, liability and motor insurance claims.",
   },
   {
     number: "03",
-    title: "Promoter & Management Intelligence",
-    summary: "Understand the people and business associations behind the entity.",
-    checks: [
-      "Partner / Director profiling",
-      "Commercial background review",
-      "Credit behaviour assessment",
-      "Business association indicators",
-    ],
+    icon: Home,
+    title: "Property, fire & burglary",
+    description: "Claims involving property damage, fire, theft and burglary-related losses.",
   },
   {
     number: "04",
-    title: "GST & Compliance Intelligence",
-    summary: "Review available registration, filing and compliance indicators.",
-    checks: [
-      "GST registration status",
-      "Filing behaviour indicators",
-      "Business activity classification",
-      "Compliance observations",
-    ],
+    icon: Ship,
+    title: "Marine, cargo & transit",
+    description: "Disputes arising from cargo damage, transit loss and marine insurance.",
   },
   {
     number: "05",
-    title: "Litigation Intelligence",
-    summary: "Identify relevant publicly available legal and dispute indicators.",
-    checks: [
-      "Civil litigation indicators",
-      "Commercial dispute observations",
-      "Insolvency-related signals",
-      "Regulatory exposure indicators",
-      "Public legal records review",
-    ],
+    icon: Building2,
+    title: "Engineering & business interruption",
+    description: "Claims involving engineering risks, operational disruption and business losses.",
   },
   {
     number: "06",
-    title: "Commercial Risk Evaluation",
-    summary: "Bring the available findings together for practical business decisions.",
-    checks: [
-      "Counterparty reliability",
-      "Trade credit suitability",
-      "Exposure analysis",
-      "Commercial conduct indicators",
-      "Overall risk observations",
-    ],
+    icon: BriefcaseBusiness,
+    title: "Liability & specialist insurance",
+    description: "Professional indemnity, cyber, liability and other eligible insurance disputes.",
   },
 ];
 
-const riskGrades = [
+const reasons = [
+  "Available for individual policyholders, nominees, beneficiaries and businesses",
+  "Assessment of rejected, delayed, underpaid and partially admitted claims",
+  "Non-recourse funding for approved costs under a written agreement",
+  "Agreed commercial return linked to actual recovery",
+  "Legal representation through independently engaged advocates",
+];
+
+const framework = [
   {
-    grade: "A+",
-    score: "80–100",
-    level: "Very Low Risk",
-    recommendation: "Suitable for standard commercial engagement and credit extension.",
-    tone: "veryLow",
+    number: "01",
+    title: "Share the dispute",
+    description:
+      "Provide a factual summary, insurance category, disputed amount and the insurer’s latest response.",
+    icon: FileText,
   },
   {
-    grade: "A",
-    score: "70–79",
-    level: "Low Risk",
-    recommendation: "Commercially acceptable with standard safeguards.",
-    tone: "low",
+    number: "02",
+    title: "Review the documents",
+    description:
+      "We assess the policy, claim submission, supporting records and correspondence. Detailed underwriting scope and any fee are agreed after preliminary eligibility.",
+    icon: FileSearch,
   },
   {
-    grade: "B+",
-    score: "60–69",
-    level: "Moderate Risk",
-    recommendation: "Credit may be extended with defined limits and monitoring.",
-    tone: "moderate",
+    number: "03",
+    title: "Confirm funding",
+    description:
+      "Approved matters receive a written proposal defining the funded costs, responsibilities and recovery-linked commercial terms.",
+    icon: ClipboardCheck,
   },
   {
-    grade: "B",
-    score: "50–59",
-    level: "Elevated Risk",
-    recommendation: "Controlled exposure with tighter payment cycles.",
-    tone: "elevated",
-  },
-  {
-    grade: "C",
-    score: "40–49",
-    level: "High Risk",
-    recommendation: "Advance payments or security instruments recommended.",
-    tone: "high",
-  },
-  {
-    grade: "D",
-    score: "Below 40",
-    level: "Severe Risk",
-    recommendation: "Credit extension generally not recommended.",
-    tone: "severe",
+    number: "04",
+    title: "Pursue the claim",
+    description:
+      "Your engaged advocate advises on the appropriate resolution route and conducts the legal process, with funding provided within the agreed scope.",
+    icon: Gavel,
   },
 ];
 
-const audiences = [
-  {
-    title: "Manufacturers",
-    description: "Assess dealers, distributors, and buyers before extending credit.",
-  },
-  {
-    title: "Traders & Wholesalers",
-    description: "Evaluate customer credibility and payment reliability.",
-  },
-  {
-    title: "Service Providers",
-    description: "Review counterparties before large-value engagements.",
-  },
-  {
-    title: "Exporters & Importers",
-    description: "Conduct preliminary due diligence on international business partners.",
-  },
-  {
-    title: "Chartered Accountants",
-    description: "Support client onboarding and commercial risk assessment.",
-  },
-  {
-    title: "Law Firms & Advocates",
-    description: "Evaluate counterparties involved in commercial matters.",
-  },
-  {
-    title: "NBFCs & Financial Institutions",
-    description: "Strengthen preliminary credit and business evaluation.",
-  },
-  {
-    title: "Investors & Strategic Partners",
-    description: "Assess commercial credibility before entering partnerships.",
-  },
+const deliverables = [
+  "Preliminary funding eligibility assessment",
+  "Policy and dispute documentation review",
+  "Assessment of merits and recovery economics",
+  "Funding proposal for approved matters",
+  "Agreed case budget and funding scope",
+  "Coordination and progress monitoring",
 ];
 
-const reportItems = [
-  "Executive Summary",
-  "Business Profile Assessment",
-  "GST Intelligence Review",
-  "Promoter Intelligence Assessment",
-  "Credit Behaviour Indicators",
-  "Litigation Intelligence Review",
-  "Commercial Risk Observations",
-  "BridgeScore™ Risk Grading",
-  "Trade Credit Recommendations",
-  "Exposure Management Guidance",
+const applications = [
+  "A claim has been rejected or repudiated",
+  "Payment is delayed or withheld",
+  "Only part of the claim has been admitted",
+  "The assessed loss or settlement amount is disputed",
+  "Policy coverage or exclusions are disputed",
+  "A household or business needs funding to pursue a viable insurance dispute",
 ];
 
-const benefits = [
-  "Reduce bad debt exposure",
-  "Strengthen customer onboarding",
-  "Improve trade credit decisions",
-  "Enhance vendor selection",
-  "Support distributor appointments",
-  "Minimize commercial risk",
-  "Improve collection efficiency",
-  "Strengthen recovery planning",
-];
-
-const useCases = [
-  "Extending Trade Credit",
-  "Appointing Dealers or Distributors",
-  "Signing Supply Agreements",
-  "Onboarding New Customers",
-  "Entering Joint Ventures",
-  "Issuing Purchase Orders",
-  "Making Advance Payments",
-  "Starting Long-Term Commercial Relationships",
-  "Large Project Engagements",
-];
-
-const evaluatedItems = [
-  "Business Credibility",
-  "Credit Behaviour",
-  "Promoter Intelligence",
-  "GST & Compliance",
-  "Litigation Exposure",
-  "Commercial Risk",
-  "Strategic Recommendations",
-];
-
-export default function BridgeScorePage() {
+export default function InsuranceClaimFundingPage() {
   return (
     <main className={styles.page}>
       {/* HERO */}
-      <section className={styles.hero} aria-labelledby="bridgescore-title">
-        <div className={styles.heroBackground} aria-hidden="true" />
-        <div className={styles.heroContent}>
-          <p className={styles.heroLabel}>LAW BRIDGE CAPITAL</p>
-          <p className={styles.heroEyebrow}>COMMERCIAL RISK INTELLIGENCE · 03</p>
+      <section className={`${styles.section} ${styles.hero}`} id="top">
+        <div className={styles.heroOverlay} />
+        <div className={styles.heroInner}>
+          <motion.div
+            className={styles.heroContent}
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.12 } },
+            }}
+          >
+            <motion.div variants={reveal} className={styles.eyebrow}>
+              <span className={styles.eyebrowLine} />
+              For individuals, families and businesses
+            </motion.div>
 
-          <h1 id="bridgescore-title">
-            BridgeScore™
-            <br />
-            <span>Credit Intelligence</span>
-          </h1>
+            <motion.h1 variants={reveal}>
+              Disputed Insurance
+              <br />
+              <span>Claim Funding</span>
+            </motion.h1>
 
-          <p className={styles.heroIntro}>
-            Know Who You&apos;re Doing Business With Before You Commit.
-            BridgeScore™ is Law Bridge Capital&apos;s Commercial Risk Intelligence
-            and Business Trust Assessment Framework, helping organisations
-            evaluate counterparties before extending credit, committing capital,
-            or entering strategic business relationships.
-          </p>
+            <motion.p variants={reveal} className={styles.heroLead}>
+              Pursue your rightful insurance claim with financial support for
+              the legal process.
+            </motion.p>
 
-          <div className={styles.heroBottom}>
-            <Link href="#why-bridgescore" className={styles.heroExplore}>
-              EXPLORE BRIDGESCORE
-              <span className={styles.heroLine} />
-              <span className={styles.heroArrow} aria-hidden="true">↓</span>
-            </Link>
-          </div>
+            <motion.p variants={reveal} className={styles.heroDescription}>
+              Law Bridge Capital extends legal process funding to eligible
+              disputed insurance claims across sectors. Whether a claim has
+              been rejected, remains unpaid or has been settled for a disputed
+              amount, we assess the merits and can fund agreed legal expenses
+              on a non-recourse basis.
+            </motion.p>
+
+            <motion.div variants={reveal} className={styles.heroActions}>
+              <Link
+                href="/contact?service=insurance-funding#evaluation"
+                className={styles.primaryButton}
+              >
+                Request an insurance claim review
+                <ArrowUpRight size={17} />
+              </Link>
+              <Link href="#designed-for" className={styles.textLink}>
+                Explore the solution
+                <ArrowRight size={16} />
+              </Link>
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            className={styles.heroSide}
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.35 }}
+          >
+            <div className={styles.heroSideRule} />
+            <span className={styles.heroSideLabel}>A considered approach</span>
+            <p>Policy review.</p>
+            <p>Merits assessment.</p>
+            <p>Recovery-led funding.</p>
+            <span className={styles.heroSideIndex}>LBC / INSURANCE</span>
+          </motion.div>
         </div>
 
-        <div className={styles.heroNumber} aria-hidden="true">03</div>
-      </section>
-
-      {/* WHY BRIDGESCORE */}
-      <section className={`${styles.section} ${styles.overview}`} id="why-bridgescore">
-        <div className={styles.overviewTop}>
-          <p className={styles.sectionLabel}>01 / THE BUSINESS PROBLEM</p>
-          <span className={styles.overviewRule} />
-        </div>
-
-        <div className={styles.overviewGrid}>
-          <div className={styles.overviewHeading}>
-            <h2>
-              Better Decisions Begin With{" "}
-              <span>Better Information.</span>
-            </h2>
-          </div>
-
-          <div className={styles.overviewCopy}>
-            <p className={styles.lead}>
-              Every business relationship carries a degree of uncertainty.
-            </p>
-            <p>
-              Extending credit, onboarding customers, appointing distributors,
-              or entering commercial partnerships without proper due diligence
-              can expose businesses to unnecessary financial and operational risk.
-            </p>
-            <p>
-              BridgeScore™ helps organisations assess available business
-              intelligence and make more informed decisions before valuable
-              resources are committed.
-            </p>
-          </div>
-        </div>
-
-        <div className={styles.intelligenceStrip}>
-          <div className={styles.stripIntro}>
-            <span className={styles.stripKicker}>THE BRIDGESCORE APPROACH</span>
-            <strong>Understand the counterparty before you commit.</strong>
-          </div>
-          <div className={styles.stripMetrics}>
-            {[
-              "Business Profile",
-              "Credit Behaviour",
-              "Promoter Intelligence",
-              "GST & Compliance",
-              "Litigation",
-              "Commercial Risk",
-            ].map((item, index) => (
-              <div key={item}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{item}</p>
-              </div>
-            ))}
-          </div>
+        <div className={styles.heroBottom}>
+          <span>LAW BRIDGE CAPITAL</span>
+          <span>LEGAL PROCESS FUNDING</span>
+          <a href="#designed-for" aria-label="Scroll to designed for">
+            <ChevronRight size={18} />
+          </a>
         </div>
       </section>
 
-      {/* WHAT IS BRIDGESCORE */}
-      <section className={`${styles.section} ${styles.definition}`}>
-        <div className={styles.sectionTopline}>
-          <span className={styles.sectionNumber}>02</span>
-          <span className={styles.sectionEyebrow}>THE SOLUTION</span>
-        </div>
-
-        <div className={styles.definitionGrid}>
-          <div>
-            <p className={styles.kicker}>WHAT IS BRIDGESCORE™?</p>
-            <h2 className={styles.sectionTitle}>
-              Commercial Intelligence Before{" "}
-              <span>Business Decisions.</span>
-            </h2>
-          </div>
-
-          <div className={styles.prose}>
-            <p>
-              BridgeScore™ is Law Bridge Capital&apos;s Commercial Risk
-              Intelligence and Business Trust Assessment Framework. It evaluates
-              business credibility, promoter background, credit behaviour,
-              litigation exposure, compliance indicators, and overall commercial
-              risk through a structured intelligence report.
-            </p>
-            <p>
-              Unlike conventional credit checks, BridgeScore™ considers multiple
-              dimensions of business reliability to support more informed
-              commercial decision-making.
-            </p>
-          </div>
-        </div>
-
-        <div className={styles.evaluatesBlock}>
-          <div className={styles.evaluatesHeading}>
-            <span className={styles.miniLabel}>BRIDGESCORE™ EVALUATES</span>
-            <h3>A broader view of business credibility.</h3>
-          </div>
-
-          <div className={styles.evaluatesList}>
-            {evaluatedItems.map((item, index) => (
-              <div className={styles.evaluatesItem} key={item}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{item}</p>
-                <span className={styles.check} aria-hidden="true">✓</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WHO WE SUPPORT */}
-      <section className={`${styles.section} ${styles.audienceSection}`}>
-        <div className={styles.sectionTopline}>
-          <span className={styles.sectionNumber}>03</span>
-          <span className={styles.sectionEyebrow}>WHO CAN BENEFIT</span>
-        </div>
-
-        <div className={styles.audienceHeader}>
-          <div>
-            <p className={styles.kicker}>WHO WE SUPPORT</p>
-            <h2 className={styles.sectionTitle}>
-              Stronger Intelligence for{" "}
-              <span>Stronger Relationships.</span>
-            </h2>
-          </div>
-          <p className={styles.prose}>
-            BridgeScore™ supports businesses and professionals with structured
-            commercial intelligence before critical business decisions are made.
-          </p>
-        </div>
-
-        <div className={styles.audienceGrid}>
-          {audiences.map((audience, index) => (
-            <article className={styles.audienceCard} key={audience.title}>
-              <div className={styles.cardTop}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <span className={styles.cardArrow} aria-hidden="true">↗</span>
-              </div>
-              <h3>{audience.title}</h3>
-              <p>{audience.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* INTELLIGENCE FRAMEWORK */}
-      <section className={`${styles.section} ${styles.frameworkSection}`}>
-        <div className={styles.sectionTopline}>
-          <span className={styles.sectionNumber}>04</span>
-          <span className={styles.sectionEyebrow}>HOW WE EVALUATE BUSINESSES</span>
-        </div>
-
-        <div className={styles.frameworkHeader}>
-          <div>
-            <p className={styles.kicker}>OUR INTELLIGENCE FRAMEWORK</p>
-            <h2 className={styles.sectionTitle}>
-              Multiple Dimensions.{" "}
-              <span>A More Complete Picture.</span>
-            </h2>
-          </div>
-          <p className={styles.prose}>
-            BridgeScore™ brings together legal, financial, operational, and
-            commercial indicators to provide a structured view of business
-            credibility and potential risk exposure.
-          </p>
-        </div>
-
-        <div className={styles.frameworkGrid}>
-          {evaluationAreas.map((area) => (
-            <article className={styles.frameworkCard} key={area.number}>
-              <div className={styles.frameworkCardTop}>
-                <span className={styles.frameworkNumber}>{area.number}</span>
-                <span className={styles.cardArrow} aria-hidden="true">↗</span>
-              </div>
-              <h3>{area.title}</h3>
-              <p className={styles.dimensionSummary}>{area.summary}</p>
-              <ul>
-                {area.checks.map((check) => (
-                  <li key={check}>
-                    <span aria-hidden="true">—</span>
-                    {check}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-
-        <p className={styles.frameworkFootnote}>
-          Assessment scope and findings depend on the information and records
-          available for review.
-        </p>
-      </section>
-
-      {/* RISK GRADING */}
-      <section className={`${styles.section} ${styles.gradingSection}`}>
-        <div className={styles.sectionTopline}>
-          <span className={styles.sectionNumber}>05</span>
-          <span className={styles.sectionEyebrow}>RISK CLASSIFICATION</span>
-        </div>
-
-        <div className={styles.gradingHeader}>
-          <div>
-            <p className={styles.kicker}>BRIDGESCORE™ RISK GRADING</p>
-            <h2 className={styles.sectionTitle}>
-              Structured Risk Ratings for{" "}
-              <span>Better Decisions.</span>
-            </h2>
-          </div>
-          <p className={styles.prose}>
-            BridgeScore™ risk grades present assessment findings in a structured
-            format to support commercial and credit decisions.
-          </p>
-        </div>
-
-        <div className={styles.gradingPanel}>
-          <div className={styles.gradingPanelHead}>
+      {/* DESIGNED FOR */}
+      <section
+        className={`${styles.section} ${styles.designedSection}`}
+        id="designed-for"
+      >
+        <div className={styles.sectionInner}>
+          <motion.div
+            className={styles.sectionHeading}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={reveal}
+          >
             <div>
-              <span className={styles.panelEyebrow}>RISK CLASSIFICATION</span>
-              <h3>Understanding the grades</h3>
+              <span className={styles.sectionEyebrow}>05 / AREAS OF COVERAGE</span>
+              <h2>
+                Funding across
+                <br />
+                <span>insurance disputes.</span>
+              </h2>
             </div>
-            <span className={styles.scoreScale}>ILLUSTRATIVE SCALE</span>
+            <p className={styles.headingAside}>
+              We consider eligible disputed claims across a broad range of
+              personal and commercial insurance categories.
+            </p>
+          </motion.div>
+
+          <div className={styles.coverageGrid}>
+            {designedFor.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <motion.article
+                  className={styles.coverageItem}
+                  key={item.number}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={reveal}
+                  transition={{ delay: index * 0.06 }}
+                >
+                  <div className={styles.coverageTop}>
+                    <span>{item.number}</span>
+                    <Icon size={21} strokeWidth={1.55} />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <div className={styles.coverageLine} />
+                </motion.article>
+              );
+            })}
           </div>
-
-          {riskGrades.map((item) => (
-            <div className={styles.gradeRow} key={item.grade}>
-              <span className={`${styles.gradeBadge} ${styles[item.tone as keyof typeof styles]}`}>
-                {item.grade}
-              </span>
-              <strong className={styles.gradeScore}>{item.score}</strong>
-              <strong className={styles.gradeLevel}>{item.level}</strong>
-              <p className={styles.gradeAction}>{item.recommendation}</p>
-            </div>
-          ))}
-
-          <p className={styles.gradeDisclaimer}>
-            The grades and score bands displayed here are illustrative. Confirm
-            the official BridgeScore™ scoring methodology and thresholds before
-            publishing them as formal assessment criteria.
-          </p>
         </div>
       </section>
 
-      {/* REPORT DELIVERABLES */}
-      <section className={`${styles.section} ${styles.reportSection}`}>
-        <div className={styles.sectionTopline}>
-          <span className={styles.sectionNumber}>06</span>
-          <span className={styles.sectionEyebrow}>REPORT DELIVERABLES</span>
-        </div>
-
-        <div className={styles.reportGrid}>
-          <div className={styles.reportCopy}>
-            <p className={styles.kicker}>WHAT YOU’LL RECEIVE</p>
-            <h2 className={styles.sectionTitle}>
-              Actionable Intelligence.{" "}
-              <span>Practical Recommendations.</span>
-            </h2>
-            <p className={styles.prose}>
-              Every BridgeScore™ assessment is designed to bring relevant
-              findings together in a structured intelligence report that
-              supports commercial and credit decisions.
-            </p>
-            <Link href="/contact" className={styles.textLink}>
-              Request an assessment <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-
-          <div className={styles.reportCard}>
-            <div className={styles.reportCardTop}>
-              <div className={styles.reportSymbol} aria-hidden="true">
-                <span />
-                <span />
-                <span />
+      {/* WHY IT MATTERS */}
+      <section className={`${styles.section} ${styles.whySection}`} id="why-it-matters">
+        <div className={styles.sectionInner}>
+          <div className={styles.whyLayout}>
+            <motion.div
+              className={styles.whyIntro}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={reveal}
+            >
+              <span className={styles.sectionEyebrow}>THE FINANCIAL REALITY</span>
+              <h2>
+                An insurance dispute can create a
+                <span> second financial burden.</span>
+              </h2>
+              <p>
+                After a loss, paying to challenge an insurer’s decision can
+                place additional pressure on a household or business. We
+                assess the policy, claim documents and reasons for the dispute
+                to determine whether funding the legal process is commercially
+                viable.
+              </p>
+              <div className={styles.whyFootnote}>
+                <ShieldCheck size={20} strokeWidth={1.5} />
+                <span>Merits-led assessment. Recovery-focused support.</span>
               </div>
-              <div>
-                <span className={styles.reportOverline}>LAW BRIDGE CAPITAL</span>
-                <h3>BridgeScore™</h3>
-                <p>Commercial Intelligence Report</p>
+            </motion.div>
+
+            <motion.div
+              className={styles.reasonsPanel}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={reveal}
+            >
+              <div className={styles.reasonsHeader}>
+                <span>HOW WE APPROACH IT</span>
+                <Scale size={20} strokeWidth={1.5} />
               </div>
-              <span className={styles.reportIndex}>BS / 03</span>
-            </div>
-
-            <div className={styles.reportDivider} />
-            <p className={styles.reportContentsLabel}>THE REPORT INCLUDES</p>
-
-            <ul className={styles.reportItems}>
-              {reportItems.map((item, index) => (
-                <li key={item}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <span>{item}</span>
-                  <span className={styles.reportCheck} aria-hidden="true">✓</span>
-                </li>
+              {reasons.map((reason, index) => (
+                <div className={styles.reason} key={reason}>
+                  <span className={styles.reasonNumber}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p>{reason}</p>
+                  <Check size={17} />
+                </div>
               ))}
-            </ul>
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
-            <div className={styles.reportFooter}>
-              <span>STRUCTURED EVALUATION</span>
-              <span>CLIENT REPORT</span>
+      {/* FRAMEWORK */}
+      <section className={`${styles.section} ${styles.frameworkSection}`} id="framework">
+        <div className={styles.sectionInner}>
+          <motion.div
+            className={styles.frameworkHeading}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={reveal}
+          >
+            <div>
+              <span className={styles.sectionEyebrow}>OUR FRAMEWORK / 04 STEPS</span>
+              <h2>
+                From the insurer’s decision
+                <br />
+                <span>to a funding decision.</span>
+              </h2>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* BENEFITS */}
-      <section className={`${styles.section} ${styles.whySection}`}>
-        <div className={styles.sectionTopline}>
-          <span className={styles.sectionNumber}>07</span>
-          <span className={styles.sectionEyebrow}>WHY CHOOSE BRIDGESCORE™</span>
-        </div>
-
-        <div className={styles.whyGrid}>
-          <div>
-            <p className={styles.kicker}>BEYOND TRADITIONAL CREDIT CHECKS</p>
-            <h2 className={styles.sectionTitle}>
-              See More Than the{" "}
-              <span>Numbers.</span>
-            </h2>
-          </div>
-          <div className={styles.prose}>
             <p>
-              Traditional credit reports may focus primarily on payment history
-              and financial indicators. BridgeScore™ combines business
-              verification, commercial intelligence, credit behaviour,
-              litigation insights, and risk analysis for a broader view of
-              business credibility.
+              Each claim is evaluated individually. Coverage, policy
+              conditions, documentation, the insurer’s position and the
+              expected cost of pursuing the matter inform the assessment.
             </p>
-          </div>
-        </div>
+          </motion.div>
 
-        <div className={styles.benefitsPanel}>
-          <div className={styles.benefitsHeading}>
-            <span className={styles.miniLabel}>BRIDGESCORE™ HELPS YOU</span>
-            <h3>Make better-informed business decisions.</h3>
-          </div>
-
-          <div className={styles.benefitsGrid}>
-            {benefits.map((benefit, index) => (
-              <div className={styles.benefitItem} key={benefit}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{benefit}</p>
-                <span className={styles.check} aria-hidden="true">✓</span>
-              </div>
-            ))}
+          <div className={styles.frameworkGrid}>
+            {framework.map((step, index) => {
+              const Icon = step.icon;
+              return (
+                <motion.article
+                  className={styles.frameworkCard}
+                  key={step.number}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={reveal}
+                  transition={{ delay: index * 0.08 }}
+                >
+                  <div className={styles.frameworkCardTop}>
+                    <span>{step.number}</span>
+                    <Icon size={23} strokeWidth={1.5} />
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                  {index !== framework.length - 1 && (
+                    <div className={styles.frameworkArrow}>
+                      <ArrowRight size={16} />
+                    </div>
+                  )}
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* PRACTICAL APPLICATIONS */}
-      <section className={`${styles.section} ${styles.useCasesSection}`}>
-        <div className={styles.sectionTopline}>
-          <span className={styles.sectionNumber}>08</span>
-          <span className={styles.sectionEyebrow}>PRACTICAL APPLICATIONS</span>
-        </div>
-
-        <div className={styles.useCasesGrid}>
-          <div>
-            <p className={styles.kicker}>WHEN SHOULD YOU USE BRIDGESCORE™?</p>
-            <h2 className={styles.sectionTitle}>
-              Evaluate <span>Before You Commit.</span>
+      {/* WHAT YOU RECEIVE */}
+      <section className={`${styles.section} ${styles.receiveSection}`} id="what-you-receive">
+        <div className={styles.sectionInner}>
+          <motion.div
+            className={styles.receiveHeading}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={reveal}
+          >
+            <span className={styles.sectionEyebrow}>BEYOND THE FUNDING DECISION</span>
+            <h2>
+              Actionable intelligence.
+              <br />
+              <span>Practical recommendations.</span>
             </h2>
-            <p className={styles.prose}>
-              Gain structured intelligence before entering a commercial
-              relationship or committing business resources.
+            <p>
+              A structured assessment to help determine the viability and
+              practical requirements of pursuing your insurance dispute.
             </p>
+          </motion.div>
+
+          <div className={styles.receiveGrid}>
+            {deliverables.map((item, index) => (
+              <motion.div
+                className={styles.receiveItem}
+                key={item}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={reveal}
+                transition={{ delay: index * 0.05 }}
+              >
+                <span className={styles.receiveNumber}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className={styles.receiveCheck}>
+                  <Check size={16} />
+                </span>
+                <p>{item}</p>
+              </motion.div>
+            ))}
           </div>
 
-          <div className={styles.useCaseList}>
-            {useCases.map((useCase, index) => (
-              <div className={styles.useCaseItem} key={useCase}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{useCase}</p>
-                <span aria-hidden="true">↗</span>
-              </div>
-            ))}
+          <div className={styles.receiveFooter}>
+            <BadgeCheck size={19} strokeWidth={1.6} />
+            <span>Each proposal is subject to individual assessment and approval.</span>
+          </div>
+        </div>
+      </section>
+
+      {/* IDEAL APPLICATIONS */}
+      <section className={`${styles.section} ${styles.applicationsSection}`} id="ideal-applications">
+        <div className={styles.sectionInner}>
+          <div className={styles.applicationsLayout}>
+            <motion.div
+              className={styles.applicationsIntro}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={reveal}
+            >
+              <span className={styles.sectionEyebrow}>IS THIS RIGHT FOR YOU?</span>
+              <h2>
+                Use this solution
+                <span> when you need to:</span>
+              </h2>
+              <p>
+                A disputed claim may have several dimensions. The starting
+                point is understanding the insurer’s position and the
+                commercial viability of pursuing the matter.
+              </p>
+              <Link href="/faqs#insurance" className={styles.faqLink}>
+                Read insurance funding FAQs
+                <ArrowUpRight size={17} />
+              </Link>
+            </motion.div>
+
+            <div className={styles.applicationList}>
+              {applications.map((item, index) => (
+                <motion.div
+                  className={styles.applicationItem}
+                  key={item}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={reveal}
+                  transition={{ delay: index * 0.05 }}
+                >
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <p>{item}</p>
+                  <ArrowUpRight size={17} />
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* FINAL CTA */}
-      <section className={styles.finalCta}>
-        <div className={styles.finalCtaInner}>
-          <p className={styles.kicker}>BRIDGESCORE™ CREDIT INTELLIGENCE</p>
+      <section className={`${styles.section} ${styles.finalSection}`} id="evaluation">
+        <div className={styles.finalDecoration} />
+        <motion.div
+          className={styles.finalContent}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={reveal}
+        >
+          <div className={styles.finalIcon}>
+            <Users size={25} strokeWidth={1.4} />
+          </div>
+          <span className={styles.finalEyebrow}>YOUR NEXT DECISION STARTS HERE</span>
           <h2>
-            Better Information.
-            <br />
-            <span>Better Decisions. Better Business.</span>
+            Pursue your rightful insurance claim with financial support for
+            the legal process.
           </h2>
           <p>
-            Gain structured intelligence into your counterparties before
-            extending credit, committing capital, or entering long-term
-            commercial relationships.
+            Start with a preliminary review of your disputed insurance claim.
           </p>
-          <Link href="/request-evaluation" className={styles.ctaButton}>
-            Request Your BridgeScore™ Assessment
-            <span aria-hidden="true">↗</span>
+          <Link
+            href="/contact?service=insurance-funding#evaluation"
+            className={styles.finalButton}
+          >
+            Request an insurance claim review
+            <ArrowUpRight size={18} />
           </Link>
+          <span className={styles.finalNote}>
+            Every matter is considered individually.
+          </span>
+        </motion.div>
+        <div className={styles.finalBottom}>
+          <span>LAW BRIDGE CAPITAL</span>
+          <span>BRIDGING CLAIMS AND CAPITAL</span>
         </div>
-        <span className={styles.ctaDecoration} aria-hidden="true">BS</span>
       </section>
-
-      <ContactCTA />
     </main>
   );
 }

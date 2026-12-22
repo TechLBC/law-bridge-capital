@@ -28,7 +28,7 @@ const services = [
     {
     number: "03",
     eyebrow: "BUSINESS PROTECTION",
-    title: "B.R.I.D.G.E.",
+    title: "B.R.I.D.G.E. Service",
     description:
       "A business protection service that helps companies strengthen commercial agreements, business policies, trade documentation and dispute escalation procedures.",
     visual: "bridge",

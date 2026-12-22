@@ -29,7 +29,7 @@ const navigation = [
     dropdown: [
       { name: "Legal Process Funding", href: "/services/legal-process-funding", number: "01" },
       { name: "Insurance Claim Funding", href: "/services/insurance-claim-funding", number: "02" },      
-      { name: "B.R.I.D.G.E™", href: "/services/business-protection-system", number: "03" },
+      { name: "B.R.I.D.G.E Service", href: "/services/business-protection-system", number: "03" },
       { name: "Our Reports", href: "/reports", number: "04" },
     ],
   },

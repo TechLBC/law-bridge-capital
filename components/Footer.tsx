@@ -8,16 +8,16 @@ const services = [
     href: "/services/legal-process-funding",
   },
   {
-    name: "Underwriting & Due Diligence",
+    name: "Insurance Claim Funding",
+    href: "/services/insurance-claim-funding",
+  },
+  {
+    name: "B.R.I.D.G.E.™ Services",
     href: "/services",
   },
   {
-    name: "BridgeScore™",
-    href: "/services",
-  },
-  {
-    name: "Business Protection System™",
-    href: "/services",
+    name: "Our Intelligence Research Reports",
+    href: "/reports",
   },
 ];
 
